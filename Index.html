@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPP dan Penawaran - v1.6.2 (Najron.id)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf8f5;
+      color: #1e293b;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        padding: 16px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 lg:pb-8">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Judul -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="16" height="20" x="4" y="2" rx="2" />
+            <line x1="8" x2="16" y1="6" y2="6" />
+            <line x1="16" x2="16" y1="14" y2="18" />
+            <path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" />
+            <path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none truncate">
+              HPP dan <span class="text-amber-700">Penawaran</span>
+            </h1>
+            <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md border border-amber-200 shrink-0">v1.6.2</span>
+          </div>
+          <p id="headerBizName" class="text-xs text-slate-500 font-medium mt-0.5 truncate">Najron.id</p>
+        </div>
+      </div>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden lg:flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
+        <button type="button" onclick="switchTab('kalkulator')" data-tab="kalkulator" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Kalkulator</button>
+        <button type="button" onclick="switchTab('bahan')" data-tab="bahan" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Bahan</button>
+        <button type="button" onclick="switchTab('pesanan')" data-tab="pesanan" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Pesanan</button>
+        <button type="button" onclick="switchTab('rekap')" data-tab="rekap" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Rekap</button>
+        <button type="button" onclick="switchTab('wa')" data-tab="wa" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Teks WA</button>
+        <button type="button" onclick="switchTab('kas')" data-tab="kas" class="nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition">Kas Project</button>
+      </nav>
+
+      <!-- Tombol Telegram & Pengaturan -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="quickTelegramBackup()" title="Kirim Backup JSON ke Telegram" class="px-2.5 sm:px-3 py-2 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span class="hidden sm:inline">Backup Tele</span>
+        </button>
+        <button type="button" onclick="openSettings()" class="px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-amber-50 text-slate-700 text-xs font-bold transition">Pengaturan</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: KALKULATOR ==================== -->
+    <section id="tab-kalkulator" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Kolom Kiri -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 1. Pilih Model & Ukuran -->
+          <div class="bg-white rounded-2xl border border-amber-200/70 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                Pilih Model &amp; Ukuran
+              </h2>
+              <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">20 Preset Bawaan</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label class="block text-xs font-semibold text-slate-600">Preset Model</label>
+                  <button type="button" onclick="openPresetModal()" class="text-[11px] font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-lg transition">+ Kelola Preset</button>
+                </div>
+                <select id="calcPreset" onchange="applyPreset()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-amber-600"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pekerjaan / Produk</label>
+                <input id="calcJobName" type="text" placeholder="Contoh: Kitchen Set Atas Minimalis" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium outline-none focus:border-amber-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Panjang (cm)</label>
+                <input id="calcP" type="number" min="10" value="200" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Dalam / L (cm)</label>
+                <input id="calcD" type="number" min="10" value="40" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tinggi (cm)</label>
+                <input id="calcT" type="number" min="10" value="80" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Pintu / QTY</label>
+                <input id="calcPintu" type="number" min="0" value="4" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Laci</label>
+                <input id="calcLaci" type="number" min="0" value="0" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Ambalan</label>
+                <input id="calcAmbalan" type="number" min="0" value="2" class="w-full rounded-xl border border-slate-300 px-2 py-2 text-sm font-bold text-center outline-none focus:border-amber-600" />
+              </div>
+            </div>
+
+            <button type="button" onclick="recalcAutoMaterials()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Hitung Bahan Otomatis
+            </button>
+          </div>
+
+          <!-- 2. Rincian Kebutuhan Bahan -->
+          <div class="bg-white rounded-2xl border border-amber-200/70 p-4 sm:p-5 shadow-sm">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+              Rincian Kebutuhan Bahan
+            </h2>
+
+            <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+              <table class="w-full text-sm text-left min-w-[520px]">
+                <thead>
+                  <tr class="text-xs text-slate-500 border-b border-slate-200">
+                    <th class="py-2 pr-2 font-semibold">Nama Bahan</th>
+                    <th class="py-2 px-2 font-semibold w-20 text-center">Qty</th>
+                    <th class="py-2 px-2 font-semibold w-16">Satuan</th>
+                    <th class="py-2 px-2 font-semibold w-28 text-right">Harga</th>
+                    <th class="py-2 px-2 font-semibold w-28 text-right">Subtotal</th>
+                    <th class="py-2 pl-1 w-10 text-center"></th>
+                  </tr>
+                </thead>
+                <tbody id="calcMaterialsBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <p class="text-[11px] font-bold text-amber-900 uppercase tracking-wide mb-2">+ Tambah Bahan dari Data Bahan</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="addCalcBahanSelect" class="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium outline-none focus:border-amber-600"></select>
+                <div class="flex gap-2">
+                  <input id="addCalcBahanQty" type="number" min="0.1" step="0.5" value="1" class="w-20 rounded-xl border border-amber-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-center outline-none" />
+                  <button type="button" onclick="addMaterialToCalc()" class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <span class="text-xs font-semibold text-slate-600 uppercase">Total Biaya Bahan</span>
+              <span id="calcTotalBahanText" class="text-base font-extrabold text-slate-900">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- 3. Biaya Tambahan & Margin -->
+          <div class="bg-white rounded-2xl border border-amber-200/70 p-4 sm:p-5 shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+              Biaya Tambahan &amp; Margin
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Upah Tukang (Rp)</label>
+                <input id="costUpah" type="number" min="0" step="25000" value="750000" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Ongkir &amp; Pasang (Rp)</label>
+                <input id="costOngkir" type="number" min="0" step="25000" value="350000" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Biaya Lain / Listrik</label>
+                <input id="costOverhead" type="number" min="0" step="10000" value="150000" oninput="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Margin Profit (%)</label>
+                <input id="costMargin" type="number" min="0" max="200" value="35" oninput="updateCalcSummary()" class="w-full rounded-xl border border-amber-400 bg-amber-50/50 px-3 py-2 text-sm font-bold text-amber-900 outline-none focus:border-amber-600" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Pembulatan Harga Jual</label>
+                <select id="costRound" onchange="updateCalcSummary()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-amber-600">
+                  <option value="1000">Rp 1.000</option>
+                  <option value="10000">Rp 10.000</option>
+                  <option value="50000" selected>Rp 50.000</option>
+                  <option value="100000">Rp 100.000</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+          <!-- Ringkasan Harga -->
+          <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white rounded-2xl p-5 shadow-lg">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">Harga Jual Final</p>
+            <div id="sumHargaJual" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Rp 0</div>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/15 text-xs">
+              <div class="bg-white/10 rounded-xl p-2.5"><span class="text-slate-300 block">Modal Bahan</span><b id="sumBahan" class="text-sm text-white">Rp 0</b></div>
+              <div class="bg-white/10 rounded-xl p-2.5"><span class="text-slate-300 block">Biaya Tambahan</span><b id="sumTambahan" class="text-sm text-white">Rp 0</b></div>
+              <div class="bg-white/10 rounded-xl p-2.5"><span class="text-slate-300 block">Total HPP</span><b id="sumModal" class="text-sm text-white">Rp 0</b></div>
+              <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-2.5"><span class="text-emerald-200 block">Estimasi Untung</span><b id="sumUntung" class="text-sm text-emerald-300">Rp 0</b></div>
+              <div class="bg-white/10 rounded-xl p-2.5 col-span-2 flex items-center justify-between"><span class="text-slate-300">Harga per Satuan</span><b id="sumPerMeter" class="text-amber-300 text-sm">Rp 0 / m¹</b></div>
+            </div>
+          </div>
+
+          <!-- 4. Skema Pembayaran Dinamis -->
+          <div class="bg-white rounded-2xl border border-amber-200/70 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center">4</span>
+                Skema Pembayaran
+              </h2>
+              <button type="button" onclick="addTermin()" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">+ Tambah Termin</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-stone-50 rounded-xl p-2.5 border border-stone-200">
+              <span class="text-xs font-bold text-slate-700 w-24">DP</span>
+              <div class="flex items-center gap-1">
+                <input id="schemeDP" type="number" min="0" max="100" value="30" oninput="onDPChange(this.value)" class="w-16 text-center rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold outline-none" />
+                <span class="text-xs font-semibold text-slate-500">%</span>
+              </div>
+              <span id="schemeDPVal" class="text-xs font-extrabold text-amber-800 text-right flex-1">Rp 0</span>
+            </div>
+
+            <div id="schemeTerminsContainer" class="space-y-2"></div>
+
+            <div class="flex items-center justify-between gap-2 bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+              <span class="text-xs font-bold text-emerald-900 w-24">Pelunasan</span>
+              <span id="schemePelunasanPct" class="text-xs font-extrabold text-emerald-800 text-center w-20">70%</span>
+              <span id="schemePelunasanVal" class="text-xs font-extrabold text-emerald-900 text-right flex-1">Rp 0</span>
+            </div>
+            <p id="schemeWarning" class="hidden text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5">
+              Total persentase DP + Termin melebihi 100%!
+            </p>
+          </div>
+
+          <!-- 5. Data Pelanggan & Aksi -->
+          <div class="bg-white rounded-2xl border border-amber-200/70 p-4 sm:p-5 shadow-sm space-y-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center">5</span>
+              Data Pelanggan &amp; Penawaran
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelanggan</label>
+                <input id="custName" type="text" placeholder="Contoh: Ibu Rina" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-amber-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp</label>
+                <input id="custPhone" type="tel" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-amber-600" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan</label>
+              <textarea id="custNote" rows="2" placeholder="Finishing HPL Taco, engsel softclose..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-amber-600"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="saveCurrentOrder()" class="w-full py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold shadow-sm transition">Simpan ke Pesanan</button>
+              <button type="button" onclick="sendCurrentWA()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">Kirim ke WhatsApp</button>
+              <button type="button" onclick="openPrintModal(buildCurrentOrder())" class="sm:col-span-2 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold shadow-sm transition">Preview Cetak / PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BAHAN ==================== -->
+    <section id="tab-bahan" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Data Harga Bahan (32 Bawaan)</h2>
+          <p class="text-xs text-slate-500">Perubahan harga langsung tersimpan &amp; tampil di Kalkulator.</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="searchBahan" type="text" oninput="renderMaterialsTable()" placeholder="Cari bahan..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none w-full sm:w-52" />
+          <button type="button" onclick="toggleEl('addBahanForm')" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold whitespace-nowrap">+ Bahan Baru</button>
+        </div>
+      </div>
+
+      <div id="addBahanForm" class="hidden bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="newBahanName" type="text" placeholder="Nama bahan" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm outline-none" />
+          <input id="newBahanCat" type="text" placeholder="Kategori (Papan, HPL, dll)" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm outline-none" />
+          <input id="newBahanUnit" type="text" placeholder="Satuan (lbr, pcs, m)" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm outline-none" />
+          <div class="flex gap-2">
+            <input id="newBahanPrice" type="number" min="0" placeholder="Harga (Rp)" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm outline-none" />
+            <button type="button" onclick="saveNewBahan()" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold">Simpan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-amber-200/70 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[520px]">
+            <thead class="bg-amber-50/70 text-xs text-slate-600 uppercase border-b border-amber-200/60">
+              <tr>
+                <th class="py-3 px-4 font-bold">Nama Bahan</th>
+                <th class="py-3 px-4 font-bold">Kategori</th>
+                <th class="py-3 px-4 font-bold">Satuan</th>
+                <th class="py-3 px-4 font-bold text-right">Harga Satuan (Rp)</th>
+                <th class="py-3 px-4 font-bold text-center w-16">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="materialsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PESANAN ==================== -->
+    <section id="tab-pesanan" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Manajemen Pesanan</h2>
+            <p class="text-xs text-slate-500">Pantau status produksi, hapus, atau langsung buka di Kas Project.</p>
+          </div>
+          <span id="ordersCountBadge" class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">0 Pesanan</span>
+        </div>
+        <div id="orderStatusFilters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: REKAP ==================== -->
+    <section id="tab-rekap" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Rekap Pesanan &amp; Keuangan</h2>
+          <p class="text-xs text-slate-500">Ringkasan total penawaran, deal, uang masuk, dan estimasi untung.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="printRekapSummary()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">Cetak / PDF</button>
+          <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Ekspor CSV</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm"><p class="text-xs text-slate-500 font-semibold">Total Penawaran</p><p id="rekapTotalPenawaran" class="text-2xl font-extrabold text-slate-900 mt-1">0</p></div>
+        <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm"><p class="text-xs text-slate-500 font-semibold">Total Deal</p><p id="rekapTotalDeal" class="text-xl sm:text-2xl font-extrabold text-amber-800 mt-1">Rp 0</p></div>
+        <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm"><p class="text-xs text-slate-500 font-semibold">Uang Masuk</p><p id="rekapUangMasuk" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</p></div>
+        <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm"><p class="text-xs text-slate-500 font-semibold">Estimasi Untung</p><p id="rekapUntung" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Rp 0</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TEKS WA ==================== -->
+    <section id="tab-wa" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm">
+        <h2 class="text-lg font-extrabold text-slate-900">Template Teks WhatsApp</h2>
+        <p class="text-xs text-slate-500">Klik tombol Salin untuk langsung menempelkan ke chat WhatsApp pelanggan.</p>
+      </div>
+      <div id="waTemplatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: KAS PROJECT ==================== -->
+    <section id="tab-kas" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200/70 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Ringkasan Kas Project</h2>
+          <p class="text-xs text-slate-500">Klik <b>Cek Detail</b> pada project untuk membuka Data Keuangan, Arsip Nota, dan Foto Progres.</p>
+        </div>
+        <button type="button" onclick="toggleEl('addProjectForm')" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold whitespace-nowrap shadow-sm">+ Tambah Project</button>
+      </div>
+
+      <div id="addProjectForm" class="hidden bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-amber-900">Tambah Project Baru</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="newProjectName" type="text" placeholder="Nama Project (misal: Project Bpk. Andi)" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm outline-none" />
+          <input id="newProjectDeal" type="number" min="0" step="50000" placeholder="Harga Deal (Rp)" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold outline-none" />
+          <input id="newProjectDP" type="number" min="0" step="50000" placeholder="DP Awal (opsional, Rp)" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold outline-none" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="toggleEl('addProjectForm')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-600 text-xs font-bold">Batal</button>
+          <button type="button" onclick="saveNewProject()" class="px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold">Simpan Project</button>
+        </div>
+      </div>
+
+      <div id="kasProjectsContainer"></div>
+    </section>
+  </main>
+
+  <!-- ===================== NAVIGASI BAWAH (MOBILE) ===================== -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-amber-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] no-print">
+    <div class="grid grid-cols-6 h-16">
+      <button type="button" onclick="switchTab('kalkulator')" data-tab="kalkulator" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Kalkulator</button>
+      <button type="button" onclick="switchTab('bahan')" data-tab="bahan" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Bahan</button>
+      <button type="button" onclick="switchTab('pesanan')" data-tab="pesanan" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Pesanan</button>
+      <button type="button" onclick="switchTab('rekap')" data-tab="rekap" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Rekap</button>
+      <button type="button" onclick="switchTab('wa')" data-tab="wa" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Teks WA</button>
+      <button type="button" onclick="switchTab('kas')" data-tab="kas" class="nav-mobile flex flex-col items-center justify-center text-[10px] font-bold">Kas</button>
+    </div>
+  </nav>
+
+  <!-- ===================== MODAL PENGATURAN USAHA ===================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Pengaturan Usaha</h3>
+          <p class="text-[11px] text-slate-500">v1.6.2 • Kelola Preset, Telegram Backup &amp; JSON</p>
+        </div>
+        <button type="button" onclick="closeModal('settingsModal')" class="text-slate-500 font-bold px-2">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Usaha</label>
+          <input id="setBizName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-amber-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp Usaha</label>
+          <input id="setBizPhone" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-amber-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Workshop</label>
+          <textarea id="setBizAddress" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-amber-600"></textarea>
+        </div>
+
+        <!-- Integrasi Telegram -->
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-sky-900 uppercase tracking-wide">Integrasi Backup Telegram</h4>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Bot Token (dari @BotFather)</label>
+            <div class="flex gap-1.5">
+              <input id="setTgToken" type="password" placeholder="Tempel Bot Token di sini..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-sky-500" />
+              <button type="button" onclick="toggleTgTokenVisibility()" id="btnToggleTgToken" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold shrink-0">Lihat</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chat ID Channel</label>
+            <input id="setTgChatId" type="text" placeholder="-1006014838792" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold outline-none focus:border-sky-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" id="btnTgTest" onclick="testTelegramConnection()" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold">Test Koneksi</button>
+            <button type="button" id="btnTgBackup" onclick="sendBackupToTelegram()" class="py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm">Kirim Backup JSON</button>
+          </div>
+          <div id="tgStatusBox" class="hidden text-[11px] font-semibold rounded-xl px-3 py-2 border"></div>
+        </div>
+
+        <!-- Backup JSON Lokal -->
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Backup &amp; Restore JSON Lokal</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="downloadBackupJSON()" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">Unduh JSON</button>
+            <label class="py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer">
+              Restore JSON
+              <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold">Simpan Pengaturan</button>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL KELOLA PRESET MANDIRI ===================== -->
+  <div id="presetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Kelola Preset Kustom</h3>
+          <p class="text-[11px] text-slate-500">Tambah, edit, atau hapus preset model sendiri (otomatis ikut backup JSON &amp; Telegram).</p>
+        </div>
+        <button type="button" onclick="closeModal('presetModal')" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1">✕</button>
+      </div>
+
+      <!-- Form Tambah / Edit Preset -->
+      <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h4 id="presetFormTitle" class="text-xs font-extrabold text-amber-900 uppercase tracking-wide">+ Tambah Preset Baru</h4>
+          <button type="button" id="btnCancelEditPreset" onclick="resetPresetForm()" class="hidden text-[11px] font-bold text-slate-600 hover:text-slate-900 underline">Batal Edit</button>
+        </div>
+        <input id="presetEditId" type="hidden" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Preset</label>
+            <input id="presetNameInput" type="text" placeholder="Contoh: Kanopi Alderon" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold outline-none focus:border-amber-600" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Satuan Hitung</label>
+            <select id="presetUnitInput" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold outline-none focus:border-amber-600">
+              <option value="m1">m¹ (Meter Lari)</option>
+              <option value="m2">m² (Meter Persegi)</option>
+              <option value="unit">Unit</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Daftar Dinamis Bahan & Rumus -->
+        <div class="space-y-2 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-[11px] font-bold text-amber-900">Daftar Bahan &amp; Rumus Pembagian</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="togglePresetNewMaterialForm()" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-[11px] font-bold transition">+ Bahan Baru</button>
+              <button type="button" onclick="addPresetRuleRow()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold transition">+ Baris Bahan</button>
+            </div>
+          </div>
+
+          <!-- Inline Mini-Form: Tambah Bahan Baru dari dalam Modal Preset -->
+          <div id="presetNewMaterialForm" class="hidden bg-teal-50/80 border border-teal-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-extrabold text-teal-900 uppercase tracking-wide">+ Tambah Bahan Baru ke Database</p>
+              <button type="button" onclick="togglePresetNewMaterialForm(false)" class="text-teal-700 hover:text-teal-900 text-xs font-bold px-1">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="presetNewMatName" type="text" placeholder="Nama Bahan (cth: Besi Hollow 4x6)" class="sm:col-span-3 rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-teal-600" />
+              <input id="presetNewMatUnit" type="text" placeholder="Satuan (btg, lbr, m, pcs)" class="rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-teal-600" />
+              <input id="presetNewMatPrice" type="number" min="0" step="500" placeholder="Harga Satuan (Rp)" class="sm:col-span-2 rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none focus:border-teal-600" />
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="togglePresetNewMaterialForm(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 text-[11px] font-bold">Batal</button>
+              <button type="button" onclick="saveNewMaterialFromPreset()" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold shadow-sm">Simpan Bahan</button>
+            </div>
+          </div>
+
+          <p class="text-[10px] text-slate-600 bg-white/80 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
+            Gunakan variabel dalam satuan <b>meter</b>: <b>P</b> (Panjang), <b>L</b> (Dalam/Lebar), <b>T</b> (Tinggi), dan <b>QTY</b> (Pintu/Unit). Contoh: <code class="font-bold text-amber-900">P*L/0.83</code>, <code class="font-bold text-amber-900">(P+L)*2/3</code>, atau angka tetap <code class="font-bold text-amber-900">1.5</code>.
+          </p>
+          <div id="presetRulesContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <button type="button" onclick="saveCustomPreset()" class="w-full py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">Simpan Preset Kustom</button>
+      </div>
+
+      <!-- Daftar Preset Kustom Tersimpan -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wide">Daftar Preset Kustom Anda</h4>
+          <span id="customPresetCount" class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">0 Preset</span>
+        </div>
+        <div id="customPresetsList" class="divide-y divide-slate-100 border border-slate-200 rounded-xl max-h-52 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL PREVIEW CETAK / PDF ===================== -->
+  <div id="printModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-100 border-b border-slate-200 no-print">
+        <span id="printModalTitle" class="text-sm font-bold text-slate-700">Preview Penawaran / PDF</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="printModalWACopyBtn" onclick="copyKasRekapWA()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Salin Ringkasan WA</button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold">Cetak / Simpan PDF</button>
+          <button type="button" onclick="closeModal('printModal')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+      <div id="printArea" class="p-6 text-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg transition-opacity duration-200 opacity-0 pointer-events-none"></div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    const STORAGE_KEY = 'hpp_dan_penawaran_v1_6_1';
+    const STATUS_LIST = ['Penawaran', 'Deal', 'Produksi', 'Finishing', 'Kirim & Pasang', 'Selesai'];
+    let lastKasRekapWAText = '';
+
+    const DEFAULT_SETTINGS = {
+      name: 'Najron.id',
+      phone: '081234567890',
+      address: 'Depok, Jawa Barat',
+      tgToken: '',
+      tgChatId: '-1006014838792'
+    };
+
+    // 20 PRESET MODEL BAWAAN
+    const MODEL_PRESETS = [
+      { id: 'ks_atas', name: 'Kitchen Set Atas', p: 200, d: 40, t: 80, pintu: 4, laci: 0, ambalan: 2 },
+      { id: 'ks_bawah', name: 'Kitchen Set Bawah', p: 200, d: 60, t: 85, pintu: 4, laci: 3, ambalan: 1 },
+      { id: 'ks_full', name: 'Kitchen Set Full', p: 300, d: 60, t: 240, pintu: 8, laci: 4, ambalan: 4 },
+      { id: 'lemari_2p', name: 'Lemari Pakaian 2 Pintu', p: 120, d: 60, t: 210, pintu: 2, laci: 2, ambalan: 4 },
+      { id: 'lemari_3p', name: 'Lemari Pakaian 3 Pintu', p: 180, d: 60, t: 210, pintu: 3, laci: 3, ambalan: 5 },
+      { id: 'lemari_sliding', name: 'Lemari Sliding', p: 240, d: 60, t: 240, pintu: 3, laci: 4, ambalan: 6 },
+      { id: 'backdrop_tv', name: 'Backdrop TV', p: 200, d: 35, t: 220, pintu: 2, laci: 2, ambalan: 2 },
+      { id: 'partisi', name: 'Partisi Ruangan', p: 200, d: 25, t: 240, pintu: 0, laci: 2, ambalan: 6 },
+      { id: 'meja_kerja', name: 'Meja Kerja', p: 140, d: 60, t: 75, pintu: 0, laci: 2, ambalan: 1 },
+      { id: 'meja_resepsionis', name: 'Meja Resepsionis', p: 220, d: 65, t: 110, pintu: 2, laci: 3, ambalan: 2 },
+      { id: 'rak_buku', name: 'Rak Buku', p: 100, d: 35, t: 200, pintu: 2, laci: 0, ambalan: 5 },
+      { id: 'rak_bawah_tangga', name: 'Rak Bawah Tangga', p: 240, d: 60, t: 180, pintu: 4, laci: 4, ambalan: 4 },
+      { id: 'dipan', name: 'Dipan / Ranjang', p: 165, d: 205, t: 35, pintu: 0, laci: 4, ambalan: 0 },
+      { id: 'credenza', name: 'Credenza', p: 180, d: 45, t: 80, pintu: 4, laci: 2, ambalan: 2 },
+      { id: 'kabinet_wastafel', name: 'Kabinet Wastafel', p: 90, d: 50, t: 80, pintu: 2, laci: 1, ambalan: 1 },
+      { id: 'nakas', name: 'Nakas', p: 45, d: 40, t: 50, pintu: 0, laci: 2, ambalan: 0 },
+      { id: 'meja_rias', name: 'Meja Rias', p: 100, d: 45, t: 160, pintu: 1, laci: 3, ambalan: 2 },
+      { id: 'wardrobe_walkin', name: 'Wardrobe Walk-in', p: 320, d: 60, t: 250, pintu: 0, laci: 8, ambalan: 10 },
+      { id: 'pantry', name: 'Pantry', p: 160, d: 50, t: 220, pintu: 4, laci: 3, ambalan: 5 },
+      { id: 'rak_sepatu', name: 'Rak Sepatu', p: 100, d: 35, t: 150, pintu: 2, laci: 1, ambalan: 6 }
+    ];
+
+    // 32 DAFTAR BAHAN BAWAAN
+    const DEFAULT_MATERIALS = [
+      { id: 'm1', name: 'Multiplek 18mm Meranti', cat: 'Papan', unit: 'lbr', price: 245000 },
+      { id: 'm2', name: 'Multiplek 15mm Meranti', cat: 'Papan', unit: 'lbr', price: 215000 },
+      { id: 'm3', name: 'Multiplek 12mm Meranti', cat: 'Papan', unit: 'lbr', price: 185000 },
+      { id: 'm4', name: 'Multiplek 9mm Meranti', cat: 'Papan', unit: 'lbr', price: 145000 },
+      { id: 'm5', name: 'Multiplek 6mm Meranti', cat: 'Papan', unit: 'lbr', price: 105000 },
+      { id: 'm6', name: 'Triplek 3mm / Punggung', cat: 'Papan', unit: 'lbr', price: 65000 },
+      { id: 'm7', name: 'Blockmin 18mm', cat: 'Papan', unit: 'lbr', price: 270000 },
+      { id: 'm8', name: 'PVC Board 18mm Anti Air', cat: 'Papan', unit: 'lbr', price: 650000 },
+      { id: 'm9', name: 'HPL Taco Motif Kayu', cat: 'Finishing', unit: 'lbr', price: 165000 },
+      { id: 'm10', name: 'HPL Taco Warna Solid', cat: 'Finishing', unit: 'lbr', price: 135000 },
+      { id: 'm11', name: 'HPL Taco Gloss / Doft', cat: 'Finishing', unit: 'lbr', price: 175000 },
+      { id: 'm12', name: 'Edging PVC 22mm', cat: 'Finishing', unit: 'm', price: 6500 },
+      { id: 'm13', name: 'Edging PVC 42mm', cat: 'Finishing', unit: 'm', price: 12000 },
+      { id: 'm14', name: 'Engsel Sendok Softclose', cat: 'Aksesoris', unit: 'pcs', price: 22000 },
+      { id: 'm15', name: 'Engsel Sendok Biasa', cat: 'Aksesoris', unit: 'pcs', price: 12000 },
+      { id: 'm16', name: 'Rel Laci Double Track 40cm', cat: 'Aksesoris', unit: 'psg', price: 48000 },
+      { id: 'm17', name: 'Rel Laci Tandem Slowmotion', cat: 'Aksesoris', unit: 'psg', price: 135000 },
+      { id: 'm18', name: 'Rel Pintu Sliding Set', cat: 'Aksesoris', unit: 'set', price: 185000 },
+      { id: 'm19', name: 'Lem Kuning (Aica/Fox)', cat: 'Perekat', unit: 'klg', price: 185000 },
+      { id: 'm20', name: 'Lem Putih PVAc (Fox)', cat: 'Perekat', unit: 'kg', price: 32000 },
+      { id: 'm21', name: 'Sekrup Drywall & Baut', cat: 'Consumable', unit: 'box', price: 45000 },
+      { id: 'm22', name: 'Paku Tembak F30 / F20', cat: 'Consumable', unit: 'box', price: 55000 },
+      { id: 'm23', name: 'Fisher & Skrup Gantung', cat: 'Consumable', unit: 'pkt', price: 35000 },
+      { id: 'm24', name: 'Handle Tanam Aluminium', cat: 'Aksesoris', unit: 'pcs', price: 25000 },
+      { id: 'm25', name: 'Handle Batang Stainless', cat: 'Aksesoris', unit: 'pcs', price: 18000 },
+      { id: 'm26', name: 'Kunci Lemari / Laci', cat: 'Aksesoris', unit: 'pcs', price: 15000 },
+      { id: 'm27', name: 'Lampu LED Strip Warm White', cat: 'Listrik', unit: 'm', price: 28000 },
+      { id: 'm28', name: 'Trafo / Adaptor LED 12V', cat: 'Listrik', unit: 'pcs', price: 65000 },
+      { id: 'm29', name: 'Kaca Tempered 5mm / Bening', cat: 'Kaca', unit: 'm2', price: 280000 },
+      { id: 'm30', name: 'Cermin Bevel 5mm', cat: 'Kaca', unit: 'm2', price: 320000 },
+      { id: 'm31', name: 'Gantungan Baju Pipa SS', cat: 'Aksesoris', unit: 'm', price: 45000 },
+      { id: 'm32', name: 'Rak Piring Tarik Stainless', cat: 'Aksesoris', unit: 'unit', price: 385000 }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ORD-1001',
+        noPenawaran: 'PNW/2026/001',
+        date: '2026-12-20',
+        custName: 'Ibu Sari',
+        custPhone: '081298765432',
+        jobName: 'Kitchen Set Full',
+        sizeText: '300 x 60 x 240 cm',
+        modal: 10500000,
+        hargaJual: 15000000,
+        paid: 5000000,
+        status: 'Produksi',
+        note: 'Finishing HPL Taco motif kayu.'
+      }
+    ];
+
+    const DEFAULT_KAS_PROJECTS = [
+      {
+        id: 'PRJ-1001',
+        name: 'Project Ibu Sari',
+        hargaDeal: 15000000,
+        topicId: '',
+        incomes: [
+          { id: 'IN-1', label: 'DP (Uang Muka)', date: '2026-12-20', amount: 5000000 }
+        ],
+        expenses: [
+          { id: 'OUT-1', label: 'Belanja Multiplek & HPL', date: '2026-12-21', amount: 2450000 },
+          { id: 'OUT-2', label: 'Engsel, Rel & Lem', date: '2026-12-22', amount: 650000 },
+          { id: 'OUT-3', label: 'Kasbon Tukang', date: '2026-12-24', amount: 1000000 }
+        ],
+        notas: [],
+        progress: []
+      }
+    ];
+
+    const WA_TEMPLATES = [
+      { title: 'Respon Awal', text: 'Halo Kak, terima kasih sudah menghubungi {{BIZ}}. Boleh infokan model & perkiraan ukuran (P x L x T) yang diinginkan agar kami bantu hitungkan estimasinya?' },
+      { title: 'Follow Up Penawaran', text: 'Halo Kak, izin follow up penawaran mebel dari {{BIZ}} kemarin. Apakah ada revisi model, warna HPL, atau ukuran yang ingin disesuaikan?' },
+      { title: 'Nego Harga', text: 'Halo Kak, untuk penyesuaian budget, kita bisa optimalkan pilihan bahan/aksesorisnya agar tetap awet dan sesuai dana. Mau kami hitungkan opsi alternatifnya?' },
+      { title: 'Tagih DP', text: 'Halo Kak, agar jadwal produksi di {{BIZ}} segera kami kunci, mohon konfirmasi pembayaran DP sesuai skema yang disepakati ya. Terima kasih.' },
+      { title: 'Pelunasan', text: 'Halo Kak, pesanan mebelnya sudah selesai dan siap kirim/pasang. Mohon konfirmasi pelunasan sisa tagihan sebelum jadwal pengiriman ya. Terima kasih.' },
+      { title: 'Minta Ulasan', text: 'Halo Kak, terima kasih sudah mempercayakan pembuatan mebel kepada {{BIZ}}. Jika berkenan, mohon ulasan atau foto hasilnya ya Kak. Semoga awet & berkah!' }
+    ];
+
+    let state = {
+      settings: Object.assign({}, DEFAULT_SETTINGS),
+      materials: DEFAULT_MATERIALS.map(function (x) { return Object.assign({}, x); }),
+      orders: DEFAULT_ORDERS.map(function (x) { return Object.assign({}, x); }),
+      kasProjects: JSON.parse(JSON.stringify(DEFAULT_KAS_PROJECTS)),
+      customPresets: [],
+      calcItems: [],
+      paymentDP: 30,
+      paymentTermins: [],
+      orderFilter: 'Semua',
+      selectedKasId: null
+    };
+
+    // ===================== UTILITIES =====================
+    function fmtRp(n) {
+      return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+    }
+
+    function roundTo(v, step) {
+      const s = Number(step) || 1000;
+      return Math.ceil((Number(v) || 0) / s) * s;
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function toggleEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Teks berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function ensureProjectArrays(p) {
+      if (!p || typeof p !== 'object') {
+        return { id: 'PRJ-' + Date.now(), name: 'Project', hargaDeal: 0, topicId: '', incomes: [], expenses: [], notas: [], progress: [] };
+      }
+      if (!Array.isArray(p.incomes)) p.incomes = [];
+      if (!Array.isArray(p.expenses)) p.expenses = [];
+      if (!Array.isArray(p.notas)) p.notas = [];
+      if (!Array.isArray(p.progress)) p.progress = [];
+      if (typeof p.topicId === 'undefined') p.topicId = '';
+      return p;
+    }
+
+    function getProjectHashtag(name) {
+      const cleaned = String(name || 'Project')
+        .replace(/^\d+[\.\-\)\s]*/, '')
+        .replace(/^project\s*/i, '')
+        .replace(/[^a-zA-Z0-9\s]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })
+        .join('');
+      return '#Project_' + (cleaned || 'Umum');
+    }
+
+    // ===================== STORAGE =====================
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: state.settings,
+          materials: state.materials,
+          orders: state.orders,
+          kasProjects: state.kasProjects,
+          customPresets: state.customPresets,
+          calcItems: state.calcItems
+        }));
+      } catch (e) {
+        console.error('Gagal menyimpan localStorage:', e);
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return;
+        if (d.settings && typeof d.settings === 'object') {
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings);
+          if (!state.settings.tgChatId) state.settings.tgChatId = '-1006014838792';
+        }
+        if (Array.isArray(d.materials) && d.materials.length > 0) state.materials = d.materials;
+        if (Array.isArray(d.orders)) state.orders = d.orders;
+        if (Array.isArray(d.kasProjects)) state.kasProjects = d.kasProjects.map(ensureProjectArrays);
+        if (Array.isArray(d.customPresets)) state.customPresets = d.customPresets;
+        if (Array.isArray(d.calcItems)) state.calcItems = d.calcItems;
+      } catch (e) {
+        console.error('Data localStorage bermasalah, menggunakan default:', e);
+      }
+    }
+
+    // ===================== NAVIGASI TAB =====================
+    function switchTab(tab) {
+      try {
+        document.querySelectorAll('.tab-panel').forEach(function (el) { el.classList.add('hidden'); });
+        const target = document.getElementById('tab-' + tab);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-desktop').forEach(function (b) {
+          const active = b.getAttribute('data-tab') === tab;
+          b.className = 'nav-desktop px-3 py-2 rounded-lg text-xs font-bold transition ' + (active ? 'bg-amber-700 text-white shadow-sm' : 'text-slate-600 hover:bg-white');
+        });
+        document.querySelectorAll('.nav-mobile').forEach(function (b) {
+          const active = b.getAttribute('data-tab') === tab;
+          b.className = 'nav-mobile flex flex-col items-center justify-center text-[10px] font-bold ' + (active ? 'text-amber-700 bg-amber-50/70 border-t-2 border-amber-700' : 'text-slate-500');
+        });
+
+        if (tab === 'bahan') renderMaterialsTable();
+        if (tab === 'pesanan') renderOrders();
+        if (tab === 'rekap') renderRekap();
+        if (tab === 'wa') renderWATemplates();
+        if (tab === 'kas') renderKasProjects();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {
+        console.error('Error switchTab:', e);
+      }
+    }
+
+    // ===================== TAB 1: KALKULATOR =====================
+    function getAllPresets() {
+      return MODEL_PRESETS.concat(Array.isArray(state.customPresets) ? state.customPresets : []);
+    }
+
+    function initCalcPresets(selectedId) {
+      const sel = document.getElementById('calcPreset');
+      if (!sel) return;
+      const customList = Array.isArray(state.customPresets) ? state.customPresets : [];
+      let html = '<optgroup label="Preset Bawaan (20 Model)">' + MODEL_PRESETS.map(function (p) {
+        return '<option value="' + escHtml(p.id) + '">' + escHtml(p.name) + '</option>';
+      }).join('') + '</optgroup>';
+      if (customList.length > 0) {
+        html += '<optgroup label="Preset Kustom Anda">' + customList.map(function (p) {
+          return '<option value="' + escHtml(p.id) + '">' + escHtml(p.name) + ' (' + escHtml(p.unit || 'm¹') + ')</option>';
+        }).join('') + '</optgroup>';
+      }
+      sel.innerHTML = html;
+      if (selectedId) sel.value = selectedId;
+      applyPreset();
+    }
+
+    function evalFormula(expr, vars) {
+      try {
+        const cleaned = String(expr || '0').replace(/,/g, '.').trim();
+        if (!cleaned) return 0;
+        if (!/^[0-9+\-*/().\sP L T QTY qty]+$/i.test(cleaned)) return 0;
+        const jsExpr = cleaned
+          .replace(/\bqty\b/gi, 'QTY')
+          .replace(/\bp\b/gi, 'P')
+          .replace(/\bl\b/gi, 'L')
+          .replace(/\bt\b/gi, 'T');
+        const fn = new Function('P', 'L', 'T', 'QTY', 'return (' + jsExpr + ');');
+        const res = Number(fn(vars.P, vars.L, vars.T, vars.QTY));
+        return Number.isFinite(res) && res >= 0 ? Math.round(res * 100) / 100 : 0;
+      } catch (e) {
+        console.error('Error evaluasi rumus preset:', expr, e);
+        return 0;
+      }
+    }
+
+    function applyPreset() {
+      const sel = document.getElementById('calcPreset');
+      const pid = sel ? sel.value : MODEL_PRESETS[0].id;
+      const p = getAllPresets().find(function (x) { return x.id === pid; }) || MODEL_PRESETS[0];
+      document.getElementById('calcJobName').value = p.name;
+      if (!p.isCustom) {
+        document.getElementById('calcP').value = p.p;
+        document.getElementById('calcD').value = p.d;
+        document.getElementById('calcT').value = p.t;
+        document.getElementById('calcPintu').value = p.pintu;
+        document.getElementById('calcLaci').value = p.laci;
+        document.getElementById('calcAmbalan').value = p.ambalan;
+      }
+      recalcAutoMaterials();
+    }
+
+    function findMat(id) {
+      return state.materials.find(function (m) { return m.id === id; }) || state.materials[0] || { id: id, name: 'Bahan', unit: 'pcs', price: 0 };
+    }
+
+    function recalcAutoMaterials() {
+      const sel = document.getElementById('calcPreset');
+      const pid = sel ? sel.value : '';
+      const activePreset = getAllPresets().find(function (x) { return x.id === pid; });
+
+      const p = Number(document.getElementById('calcP').value) || 100;
+      const d = Number(document.getElementById('calcD').value) || 40;
+      const t = Number(document.getElementById('calcT').value) || 80;
+      const pintu = Number(document.getElementById('calcPintu').value) || 0;
+      const laci = Number(document.getElementById('calcLaci').value) || 0;
+      const ambalan = Number(document.getElementById('calcAmbalan').value) || 0;
+
+      if (activePreset && activePreset.isCustom && Array.isArray(activePreset.rules)) {
+        const vars = { P: p / 100, L: d / 100, T: t / 100, QTY: Math.max(1, pintu) };
+        state.calcItems = activePreset.rules.map(function (r) {
+          const mat = findMat(r.materialId);
+          return Object.assign({}, mat, { qty: evalFormula(r.formula, vars) });
+        });
+        renderCalcMaterials();
+        updateCalcSummary();
+        return;
+      }
+
+      const areaM2 = ((p * t) * 2 + (p * d) * (2 + ambalan * 0.6) + (d * t) * 2) / 10000;
+      const lbrMult = Math.max(1, Math.ceil(areaM2 / 2.4));
+      const lbrHpl = Math.max(1, Math.ceil(lbrMult * 0.9));
+
+      const items = [
+        Object.assign({}, findMat('m1'), { qty: lbrMult }),
+        Object.assign({}, findMat('m6'), { qty: Math.max(1, Math.ceil((p * t) / 28000)) }),
+        Object.assign({}, findMat('m9'), { qty: lbrHpl }),
+        Object.assign({}, findMat('m12'), { qty: Math.max(4, Math.ceil((p * 4 + t * 4) / 100)) }),
+        Object.assign({}, findMat('m19'), { qty: Math.max(1, Math.ceil(lbrHpl / 3)) })
+      ];
+      if (pintu > 0) {
+        items.push(Object.assign({}, findMat('m14'), { qty: pintu * 2 }));
+        items.push(Object.assign({}, findMat('m24'), { qty: pintu }));
+      }
+      if (laci > 0) {
+        items.push(Object.assign({}, findMat('m16'), { qty: laci }));
+      }
+      items.push(Object.assign({}, findMat('m21'), { qty: 1 }));
+      state.calcItems = items;
+      renderCalcMaterials();
+      updateCalcSummary();
+    }
+
+    function populateAddCalcBahanSelect() {
+      const sel = document.getElementById('addCalcBahanSelect');
+      if (!sel) return;
+      sel.innerHTML = state.materials.map(function (m) {
+        return '<option value="' + escHtml(m.id) + '">' + escHtml(m.name) + ' — ' + fmtRp(m.price) + '/' + escHtml(m.unit) + '</option>';
+      }).join('');
+    }
+
+    function addMaterialToCalc() {
+      const id = document.getElementById('addCalcBahanSelect').value;
+      const qty = Math.max(0.1, Number(document.getElementById('addCalcBahanQty').value) || 1);
+      const m = findMat(id);
+      state.calcItems.push(Object.assign({}, m, { qty: qty }));
+      renderCalcMaterials();
+      updateCalcSummary();
+      showToast(m.name + ' ditambahkan');
+    }
+
+    function updateCalcItemQty(idx, val) {
+      if (!state.calcItems[idx]) return;
+      state.calcItems[idx].qty = Math.max(0, Number(val) || 0);
+      renderCalcMaterials();
+      updateCalcSummary();
+    }
+
+    function removeCalcItem(idx) {
+      state.calcItems.splice(idx, 1);
+      renderCalcMaterials();
+      updateCalcSummary();
+    }
+
+    function renderCalcMaterials() {
+      const tbody = document.getElementById('calcMaterialsBody');
+      if (!tbody) return;
+      if (!state.calcItems.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-xs text-slate-400">Belum ada bahan.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.calcItems.map(function (it, idx) {
+        const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+        return '<tr>' +
+          '<td class="py-2 pr-2 font-medium text-slate-800">' + escHtml(it.name) + '</td>' +
+          '<td class="py-2 px-2"><input type="number" min="0" step="0.5" value="' + it.qty + '" onchange="updateCalcItemQty(' + idx + ', this.value)" class="w-16 rounded-lg border border-slate-300 px-1.5 py-1 text-xs font-bold text-center outline-none" /></td>' +
+          '<td class="py-2 px-2 text-xs text-slate-500">' + escHtml(it.unit) + '</td>' +
+          '<td class="py-2 px-2 text-xs text-right text-slate-600">' + fmtRp(it.price) + '</td>' +
+          '<td class="py-2 px-2 text-xs text-right font-bold text-slate-900">' + fmtRp(sub) + '</td>' +
+          '<td class="py-2 pl-1 text-center"><button type="button" onclick="removeCalcItem(' + idx + ')" class="text-rose-500 hover:text-rose-700 font-bold text-xs px-1">✕</button></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function getCalcTotals() {
+      const totalBahan = state.calcItems.reduce(function (s, it) {
+        return s + (Number(it.qty) || 0) * (Number(it.price) || 0);
+      }, 0);
+      const upah = Number(document.getElementById('costUpah').value) || 0;
+      const ongkir = Number(document.getElementById('costOngkir').value) || 0;
+      const overhead = Number(document.getElementById('costOverhead').value) || 0;
+      const marginPct = Number(document.getElementById('costMargin').value) || 0;
+      const roundStep = Number(document.getElementById('costRound').value) || 1000;
+      const tambahan = upah + ongkir + overhead;
+      const modal = totalBahan + tambahan;
+      const hargaJual = roundTo(modal * (1 + marginPct / 100), roundStep);
+      const untung = hargaJual - modal;
+
+      const pCm = Number(document.getElementById('calcP').value) || 100;
+      const dCm = Number(document.getElementById('calcD').value) || 40;
+      const sel = document.getElementById('calcPreset');
+      const activePreset = getAllPresets().find(function (x) { return x.id === (sel ? sel.value : ''); });
+      let perUnit = hargaJual / Math.max(0.01, pCm / 100);
+      let unitLabel = 'm¹';
+      if (activePreset && activePreset.isCustom) {
+        if (activePreset.unit === 'm2') {
+          perUnit = hargaJual / Math.max(0.01, (pCm / 100) * (dCm / 100));
+          unitLabel = 'm²';
+        } else if (activePreset.unit === 'unit') {
+          perUnit = hargaJual / Math.max(1, Number(document.getElementById('calcPintu').value) || 1);
+          unitLabel = 'unit';
+        }
+      }
+      return { totalBahan: totalBahan, tambahan: tambahan, modal: modal, hargaJual: hargaJual, untung: untung, perUnit: perUnit, unitLabel: unitLabel };
+    }
+
+    function updateCalcSummary() {
+      const t = getCalcTotals();
+      document.getElementById('calcTotalBahanText').textContent = fmtRp(t.totalBahan);
+      document.getElementById('sumBahan').textContent = fmtRp(t.totalBahan);
+      document.getElementById('sumTambahan').textContent = fmtRp(t.tambahan);
+      document.getElementById('sumModal').textContent = fmtRp(t.modal);
+      document.getElementById('sumUntung').textContent = fmtRp(t.untung);
+      document.getElementById('sumHargaJual').textContent = fmtRp(t.hargaJual);
+      document.getElementById('sumPerMeter').textContent = fmtRp(t.perUnit) + ' / ' + t.unitLabel;
+      renderPaymentScheme(t.hargaJual);
+    }
+
+    // ===================== SKEMA PEMBAYARAN DINAMIS =====================
+    function onDPChange(val) {
+      state.paymentDP = Math.max(0, Math.min(100, Number(val) || 0));
+      renderPaymentScheme(getCalcTotals().hargaJual);
+    }
+
+    function addTermin() {
+      const nextNum = state.paymentTermins.length + 1;
+      state.paymentTermins.push({ id: 'TRM-' + Date.now(), label: 'Termin ' + nextNum, pct: 20 });
+      renderPaymentScheme(getCalcTotals().hargaJual);
+    }
+
+    function updateTerminLabel(id, val) {
+      const t = state.paymentTermins.find(function (x) { return x.id === id; });
+      if (t) t.label = val;
+    }
+
+    function updateTerminPct(id, val) {
+      const t = state.paymentTermins.find(function (x) { return x.id === id; });
+      if (t) t.pct = Math.max(0, Math.min(100, Number(val) || 0));
+      renderPaymentScheme(getCalcTotals().hargaJual);
+    }
+
+    function removeTermin(id) {
+      state.paymentTermins = state.paymentTermins.filter(function (x) { return x.id !== id; });
+      renderPaymentScheme(getCalcTotals().hargaJual);
+    }
+
+    function renderPaymentScheme(hargaJual) {
+      const dpPct = Number(state.paymentDP) || 0;
+      const dpVal = hargaJual * (dpPct / 100);
+      document.getElementById('schemeDPVal').textContent = fmtRp(dpVal);
+
+      const cont = document.getElementById('schemeTerminsContainer');
+      let sumTermin = 0;
+      cont.innerHTML = state.paymentTermins.map(function (t) {
+        sumTermin += Number(t.pct) || 0;
+        const val = hargaJual * ((Number(t.pct) || 0) / 100);
+        return '<div class="flex items-center justify-between gap-2 bg-amber-50/70 rounded-xl p-2 border border-amber-200">' +
+          '<input type="text" value="' + escHtml(t.label) + '" onchange="updateTerminLabel(\'' + t.id + '\', this.value)" class="w-24 bg-white rounded-lg border border-amber-200 px-2 py-1 text-xs font-bold outline-none" />' +
+          '<div class="flex items-center gap-1">' +
+            '<input type="number" min="0" max="100" value="' + t.pct + '" oninput="updateTerminPct(\'' + t.id + '\', this.value)" class="w-14 text-center rounded-lg border border-amber-300 bg-white px-1.5 py-1 text-xs font-bold outline-none" />' +
+            '<span class="text-xs font-semibold text-slate-500">%</span>' +
+          '</div>' +
+          '<span class="text-xs font-extrabold text-amber-900 text-right flex-1">' + fmtRp(val) + '</span>' +
+          '<button type="button" onclick="removeTermin(\'' + t.id + '\')" class="text-rose-500 font-bold text-xs px-1">✕</button>' +
+        '</div>';
+      }).join('');
+
+      const pelunasanPct = 100 - dpPct - sumTermin;
+      const warn = document.getElementById('schemeWarning');
+      if (pelunasanPct < 0) {
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+      document.getElementById('schemePelunasanPct').textContent = pelunasanPct + '%';
+      document.getElementById('schemePelunasanVal').textContent = fmtRp(hargaJual * (Math.max(0, pelunasanPct) / 100));
+    }
+
+    function buildCurrentOrder() {
+      const t = getCalcTotals();
+      const p = document.getElementById('calcP').value;
+      const d = document.getElementById('calcD').value;
+      const h = document.getElementById('calcT').value;
+      return {
+        id: 'ORD-' + Date.now(),
+        noPenawaran: 'PNW/' + new Date().getFullYear() + '/' + String(state.orders.length + 1).padStart(3, '0'),
+        date: new Date().toISOString().slice(0, 10),
+        custName: document.getElementById('custName').value.trim() || 'Pelanggan',
+        custPhone: document.getElementById('custPhone').value.trim(),
+        jobName: document.getElementById('calcJobName').value.trim() || 'Pekerjaan Mebel',
+        sizeText: p + ' x ' + d + ' x ' + h + ' cm',
+        modal: t.modal,
+        hargaJual: t.hargaJual,
+        paid: 0,
+        status: 'Penawaran',
+        note: document.getElementById('custNote').value.trim()
+      };
+    }
+
+    function saveCurrentOrder() {
+      const ord = buildCurrentOrder();
+      state.orders.unshift(ord);
+      saveData();
+      showToast('Penawaran "' + ord.jobName + '" disimpan ke Pesanan!');
+    }
+
+    function sendCurrentWA() {
+      const o = buildCurrentOrder();
+      const dpPct = Number(state.paymentDP) || 0;
+      const lines = [
+        '*PENAWARAN HARGA - ' + state.settings.name + '*',
+        'No: ' + o.noPenawaran + ' | Tanggal: ' + o.date,
+        '',
+        'Halo *' + o.custName + '*, berikut estimasi penawaran untuk:',
+        '• Pekerjaan: *' + o.jobName + '*',
+        '• Ukuran: ' + o.sizeText,
+        '• Total Harga: *' + fmtRp(o.hargaJual) + '*',
+        '',
+        '*Skema Pembayaran:*',
+        '• DP (' + dpPct + '%): ' + fmtRp(o.hargaJual * dpPct / 100)
+      ];
+      let sumT = 0;
+      state.paymentTermins.forEach(function (tr) {
+        sumT += Number(tr.pct) || 0;
+        lines.push('• ' + tr.label + ' (' + tr.pct + '%): ' + fmtRp(o.hargaJual * (Number(tr.pct) || 0) / 100));
+      });
+      const pelPct = Math.max(0, 100 - dpPct - sumT);
+      lines.push('• Pelunasan (' + pelPct + '%): ' + fmtRp(o.hargaJual * pelPct / 100));
+      if (o.note) lines.push('', 'Catatan: ' + o.note);
+      lines.push('', 'Terima kasih, ' + state.settings.name);
+
+      const phone = o.custPhone.replace(/\D/g, '').replace(/^0/, '62');
+      const text = lines.join('\n');
+      if (phone) {
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+      } else {
+        copyTextFallback(text, 'Teks penawaran WA disalin (No. WA kosong)!');
+      }
+    }
+
+    function openPrintModal(o) {
+      document.getElementById('printModalTitle').textContent = 'Preview Penawaran / PDF';
+      document.getElementById('printModalWACopyBtn').classList.add('hidden');
+      const dpPct = Number(state.paymentDP) || 0;
+      let sumT = 0;
+      const terminRows = state.paymentTermins.map(function (tr) {
+        sumT += Number(tr.pct) || 0;
+        return '<div class="flex justify-between"><span>' + escHtml(tr.label) + ' (' + tr.pct + '%)</span><b>' + fmtRp(o.hargaJual * (Number(tr.pct) || 0) / 100) + '</b></div>';
+      }).join('');
+      const pelPct = Math.max(0, 100 - dpPct - sumT);
+
+      document.getElementById('printArea').innerHTML =
+        '<div class="space-y-4">' +
+          '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b-2 border-amber-700 pb-3">' +
+            '<div><h2 class="text-xl font-extrabold text-slate-900">' + escHtml(state.settings.name) + '</h2><p class="text-xs text-slate-500">' + escHtml(state.settings.address) + ' • ' + escHtml(state.settings.phone) + '</p></div>' +
+            '<div class="sm:text-right"><p class="text-xs font-extrabold text-amber-800 uppercase">Surat Penawaran</p><p class="text-sm font-bold text-slate-900">' + escHtml(o.noPenawaran) + '</p><p class="text-[11px] text-slate-500">' + escHtml(o.date) + '</p></div>' +
+          '</div>' +
+          '<div class="text-xs space-y-1"><p>Kepada Yth: <b>' + escHtml(o.custName) + '</b></p><p>Pekerjaan: <b>' + escHtml(o.jobName) + '</b> (' + escHtml(o.sizeText) + ')</p></div>' +
+          '<div class="bg-amber-50 rounded-xl p-4 border border-amber-200 flex justify-between items-center"><span class="text-xs font-bold text-amber-900 uppercase">Total Harga Penawaran</span><b class="text-xl font-extrabold text-slate-900">' + fmtRp(o.hargaJual) + '</b></div>' +
+          '<div class="text-xs space-y-1.5 border border-slate-200 rounded-xl p-3">' +
+            '<p class="font-bold text-slate-700 uppercase text-[11px] mb-1">Skema Pembayaran</p>' +
+            '<div class="flex justify-between"><span>DP (' + dpPct + '%)</span><b>' + fmtRp(o.hargaJual * dpPct / 100) + '</b></div>' +
+            terminRows +
+            '<div class="flex justify-between border-t border-slate-100 pt-1"><span>Pelunasan (' + pelPct + '%)</span><b>' + fmtRp(o.hargaJual * pelPct / 100) + '</b></div>' +
+          '</div>' +
+          (o.note ? '<p class="text-xs text-slate-600"><b>Catatan:</b> ' + escHtml(o.note) + '</p>' : '') +
+        '</div>';
+      openModal('printModal');
+    }
+
+    // ===================== KELOLA PRESET MANDIRI =====================
+    function openPresetModal() {
+      resetPresetForm();
+      renderCustomPresetsList();
+      openModal('presetModal');
+    }
+
+    function resetPresetForm() {
+      document.getElementById('presetEditId').value = '';
+      document.getElementById('presetNameInput').value = '';
+      document.getElementById('presetUnitInput').value = 'm1';
+      document.getElementById('presetFormTitle').textContent = '+ Tambah Preset Baru';
+      document.getElementById('btnCancelEditPreset').classList.add('hidden');
+      document.getElementById('presetRulesContainer').innerHTML = '';
+      togglePresetNewMaterialForm(false);
+      addPresetRuleRow();
+    }
+
+    function togglePresetNewMaterialForm(forceShow) {
+      const form = document.getElementById('presetNewMaterialForm');
+      if (!form) return;
+      const show = typeof forceShow === 'boolean' ? forceShow : form.classList.contains('hidden');
+      if (show) {
+        form.classList.remove('hidden');
+        const nameEl = document.getElementById('presetNewMatName');
+        if (nameEl) nameEl.focus();
+      } else {
+        form.classList.add('hidden');
+        const nameEl = document.getElementById('presetNewMatName');
+        const unitEl = document.getElementById('presetNewMatUnit');
+        const priceEl = document.getElementById('presetNewMatPrice');
+        if (nameEl) nameEl.value = '';
+        if (unitEl) unitEl.value = '';
+        if (priceEl) priceEl.value = '';
+      }
+    }
+
+    function refreshPresetMaterialSelects() {
+      const selects = document.querySelectorAll('#presetRulesContainer .preset-rule-mat');
+      const opts = state.materials.map(function (m) {
+        return '<option value="' + escHtml(m.id) + '">' + escHtml(m.name) + ' (' + escHtml(m.unit) + ')</option>';
+      }).join('');
+      selects.forEach(function (sel) {
+        const prev = sel.value;
+        sel.innerHTML = opts;
+        if (prev && state.materials.some(function (m) { return m.id === prev; })) {
+          sel.value = prev;
+        }
+      });
+    }
+
+    function saveNewMaterialFromPreset() {
+      const nameEl = document.getElementById('presetNewMatName');
+      const unitEl = document.getElementById('presetNewMatUnit');
+      const priceEl = document.getElementById('presetNewMatPrice');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const unit = (unitEl ? unitEl.value.trim() : '') || 'pcs';
+      const rawPrice = priceEl ? priceEl.value.trim() : '';
+      const price = Number(rawPrice);
+
+      if (!name) return showToast('Nama bahan wajib diisi!');
+      if (rawPrice === '' || !Number.isFinite(price) || price < 0) {
+        return showToast('Harga satuan harus angka >= 0!');
+      }
+
+      const newMat = { id: 'm_' + Date.now(), name: name, cat: 'Kustom', unit: unit, price: price };
+      state.materials.unshift(newMat);
+      saveData();
+      populateAddCalcBahanSelect();
+      renderMaterialsTable();
+      refreshPresetMaterialSelects();
+
+      // Otomatis tambahkan baris baru di preset form dengan bahan yang baru dibuat terpilih
+      addPresetRuleRow(newMat.id, '1');
+      togglePresetNewMaterialForm(false);
+      showToast('Bahan "' + name + '" ditambahkan & dipilih!');
+    }
+
+    function addPresetRuleRow(materialId, formula) {
+      const cont = document.getElementById('presetRulesContainer');
+      if (!cont) return;
+      const row = document.createElement('div');
+      row.className = 'preset-rule-row flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl border border-amber-200';
+      const opts = state.materials.map(function (m) {
+        const selAttr = materialId === m.id ? ' selected' : '';
+        return '<option value="' + escHtml(m.id) + '"' + selAttr + '>' + escHtml(m.name) + ' (' + escHtml(m.unit) + ')</option>';
+      }).join('');
+      row.innerHTML =
+        '<select class="preset-rule-mat flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium outline-none focus:border-amber-600">' + opts + '</select>' +
+        '<div class="flex gap-1.5">' +
+          '<input type="text" class="preset-rule-formula w-full sm:w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none focus:border-amber-600" placeholder="Rumus: P*L/0.83" value="' + escHtml(formula || '1') + '" />' +
+          '<button type="button" onclick="this.closest(\'.preset-rule-row\').remove()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0">✕</button>' +
+        '</div>';
+      cont.appendChild(row);
+    }
+
+    function saveCustomPreset() {
+      const editId = document.getElementById('presetEditId').value.trim();
+      const name = document.getElementById('presetNameInput').value.trim();
+      const unit = document.getElementById('presetUnitInput').value || 'm1';
+      if (!name) return showToast('Nama preset wajib diisi!');
+
+      const rows = document.querySelectorAll('#presetRulesContainer .preset-rule-row');
+      const rules = [];
+      rows.forEach(function (r) {
+        const matEl = r.querySelector('.preset-rule-mat');
+        const formEl = r.querySelector('.preset-rule-formula');
+        if (matEl && formEl && matEl.value) {
+          rules.push({ materialId: matEl.value, formula: formEl.value.trim() || '1' });
+        }
+      });
+      if (rules.length === 0) return showToast('Minimal tambahkan 1 bahan & rumus!');
+
+      if (!Array.isArray(state.customPresets)) state.customPresets = [];
+      let savedId = editId;
+      if (editId) {
+        const idx = state.customPresets.findIndex(function (x) { return x.id === editId; });
+        if (idx >= 0) {
+          state.customPresets[idx] = { id: editId, name: name, unit: unit, isCustom: true, rules: rules };
+        }
+        showToast('Preset "' + name + '" diperbarui!');
+      } else {
+        savedId = 'cst_' + Date.now();
+        state.customPresets.unshift({ id: savedId, name: name, unit: unit, isCustom: true, rules: rules });
+        showToast('Preset "' + name + '" ditambahkan!');
+      }
+      saveData();
+      initCalcPresets(savedId);
+      resetPresetForm();
+      renderCustomPresetsList();
+    }
+
+    function editCustomPreset(id) {
+      const p = (state.customPresets || []).find(function (x) { return x.id === id; });
+      if (!p) return;
+      document.getElementById('presetEditId').value = p.id;
+      document.getElementById('presetNameInput').value = p.name;
+      document.getElementById('presetUnitInput').value = p.unit || 'm1';
+      document.getElementById('presetFormTitle').textContent = 'Edit Preset: ' + p.name;
+      document.getElementById('btnCancelEditPreset').classList.remove('hidden');
+      const cont = document.getElementById('presetRulesContainer');
+      cont.innerHTML = '';
+      if (Array.isArray(p.rules) && p.rules.length > 0) {
+        p.rules.forEach(function (r) { addPresetRuleRow(r.materialId, r.formula); });
+      } else {
+        addPresetRuleRow();
+      }
+    }
+
+    function deleteCustomPreset(id) {
+      state.customPresets = (state.customPresets || []).filter(function (x) { return x.id !== id; });
+      saveData();
+      initCalcPresets();
+      renderCustomPresetsList();
+      showToast('Preset kustom dihapus');
+    }
+
+    function renderCustomPresetsList() {
+      const list = Array.isArray(state.customPresets) ? state.customPresets : [];
+      document.getElementById('customPresetCount').textContent = list.length + ' Preset';
+      const cont = document.getElementById('customPresetsList');
+      if (!cont) return;
+      if (list.length === 0) {
+        cont.innerHTML = '<p class="p-4 text-center text-xs text-slate-400">Belum ada preset kustom. Silakan tambah di form atas.</p>';
+        return;
+      }
+      cont.innerHTML = list.map(function (p) {
+        const ruleCount = Array.isArray(p.rules) ? p.rules.length : 0;
+        return '<div class="flex items-center justify-between gap-2 p-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<b class="text-slate-900 block truncate">' + escHtml(p.name) + '</b>' +
+            '<p class="text-[10px] text-slate-500">Satuan: ' + escHtml(p.unit || 'm1') + ' • ' + ruleCount + ' bahan</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" onclick="editCustomPreset(\'' + p.id + '\')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold">Edit</button>' +
+            '<button type="button" onclick="deleteCustomPreset(\'' + p.id + '\')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">Hapus</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ===================== TAB 2: BAHAN =====================
+    function saveNewBahan() {
+      const name = document.getElementById('newBahanName').value.trim();
+      const cat = document.getElementById('newBahanCat').value.trim() || 'Umum';
+      const unit = document.getElementById('newBahanUnit').value.trim() || 'pcs';
+      const price = Number(document.getElementById('newBahanPrice').value) || 0;
+      if (!name) return showToast('Nama bahan wajib diisi');
+      state.materials.unshift({ id: 'm_' + Date.now(), name: name, cat: cat, unit: unit, price: price });
+      saveData();
+      document.getElementById('newBahanName').value = '';
+      document.getElementById('newBahanCat').value = '';
+      document.getElementById('newBahanUnit').value = '';
+      document.getElementById('newBahanPrice').value = '';
+      toggleEl('addBahanForm');
+      populateAddCalcBahanSelect();
+      renderMaterialsTable();
+      showToast('Bahan baru ditambahkan');
+    }
+
+    function updateMaterialPrice(id, val) {
+      const m = state.materials.find(function (x) { return x.id === id; });
+      if (!m) return;
+      m.price = Math.max(0, Number(val) || 0);
+      saveData();
+      populateAddCalcBahanSelect();
+      showToast('Harga ' + m.name + ' diperbarui');
+    }
+
+    function deleteMaterial(id) {
+      if (state.materials.length <= 1) return showToast('Minimal harus ada 1 bahan');
+      state.materials = state.materials.filter(function (x) { return x.id !== id; });
+      saveData();
+      populateAddCalcBahanSelect();
+      renderMaterialsTable();
+      showToast('Bahan dihapus');
+    }
+
+    function renderMaterialsTable() {
+      const q = (document.getElementById('searchBahan').value || '').toLowerCase();
+      const rows = state.materials.filter(function (m) {
+        return m.name.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q);
+      });
+      document.getElementById('materialsTableBody').innerHTML = rows.map(function (m) {
+        return '<tr class="hover:bg-amber-50/40">' +
+          '<td class="py-2.5 px-4 font-semibold text-slate-800">' + escHtml(m.name) + '</td>' +
+          '<td class="py-2.5 px-4 text-xs"><span class="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full font-semibold">' + escHtml(m.cat) + '</span></td>' +
+          '<td class="py-2.5 px-4 text-xs text-slate-500">' + escHtml(m.unit) + '</td>' +
+          '<td class="py-2.5 px-4 text-right"><input type="number" min="0" value="' + m.price + '" onchange="updateMaterialPrice(\'' + m.id + '\', this.value)" class="w-28 text-right rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold outline-none focus:border-amber-600" /></td>' +
+          '<td class="py-2.5 px-4 text-center"><button type="button" onclick="deleteMaterial(\'' + m.id + '\')" class="text-rose-500 hover:text-rose-700 font-bold text-xs">✕</button></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // ===================== TAB 3: PESANAN =====================
+    function setOrderFilter(st) {
+      state.orderFilter = st;
+      renderOrders();
+    }
+
+    function updateOrderStatus(id, st) {
+      const o = state.orders.find(function (x) { return x.id === id; });
+      if (!o) return;
+      o.status = st;
+      saveData();
+      renderOrders();
+      showToast('Status diubah ke ' + st);
+    }
+
+    function deleteOrder(id) {
+      state.orders = state.orders.filter(function (x) { return x.id !== id; });
+      saveData();
+      renderOrders();
+      showToast('Pesanan dihapus');
+    }
+
+    function sendOrderToKas(id) {
+      const o = state.orders.find(function (x) { return x.id === id; });
+      if (!o) return;
+      const existing = state.kasProjects.find(function (p) { return p.name.toLowerCase().includes(o.custName.toLowerCase()); });
+      if (existing) {
+        state.selectedKasId = existing.id;
+      } else {
+        const newPrj = {
+          id: 'PRJ-' + Date.now(),
+          name: 'Project ' + o.custName,
+          hargaDeal: o.hargaJual,
+          topicId: '',
+          incomes: o.paid > 0 ? [{ id: 'IN-' + Date.now(), label: 'DP Awal', date: o.date, amount: o.paid }] : [],
+          expenses: [],
+          notas: [],
+          progress: []
+        };
+        state.kasProjects.unshift(newPrj);
+        state.selectedKasId = newPrj.id;
+        saveData();
+      }
+      switchTab('kas');
+    }
+
+    function renderOrders() {
+      const filters = ['Semua'].concat(STATUS_LIST);
+      document.getElementById('orderStatusFilters').innerHTML = filters.map(function (st) {
+        const active = state.orderFilter === st;
+        return '<button type="button" onclick="setOrderFilter(\'' + st + '\')" class="px-3 py-1 rounded-full text-xs font-bold border transition ' + (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50') + '">' + st + '</button>';
+      }).join('');
+
+      const list = state.orderFilter === 'Semua' ? state.orders : state.orders.filter(function (o) { return o.status === state.orderFilter; });
+      document.getElementById('ordersCountBadge').textContent = list.length + ' Pesanan';
+
+      const cont = document.getElementById('ordersList');
+      if (!list.length) {
+        cont.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Belum ada pesanan pada status ini.</div>';
+        return;
+      }
+      cont.innerHTML = list.map(function (o) {
+        const statusOpts = STATUS_LIST.map(function (s) {
+          return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + s + '</option>';
+        }).join('');
+        return '<div class="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-sm space-y-3">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div><span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">' + escHtml(o.noPenawaran) + '</span><h3 class="text-base font-extrabold text-slate-900 mt-1">' + escHtml(o.custName) + '</h3><p class="text-xs text-slate-500">' + escHtml(o.jobName) + ' • ' + escHtml(o.sizeText) + '</p></div>' +
+            '<button type="button" onclick="deleteOrder(\'' + o.id + '\')" class="text-slate-400 hover:text-rose-600 font-bold text-xs px-1">✕</button>' +
+          '</div>' +
+          '<div class="flex justify-between items-center bg-stone-50 rounded-xl p-2.5 text-xs"><span>Harga Deal</span><b class="text-sm text-slate-900">' + fmtRp(o.hargaJual) + '</b></div>' +
+          '<div class="flex items-center justify-between gap-2 pt-1">' +
+            '<select onchange="updateOrderStatus(\'' + o.id + '\', this.value)" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none">' + statusOpts + '</select>' +
+            '<div class="flex gap-1.5">' +
+              '<button type="button" onclick="sendOrderToKas(\'' + o.id + '\')" class="px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold">Buka Kas</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ===================== TAB 4: REKAP =====================
+    function renderRekap() {
+      const totalPenawaran = state.orders.length;
+      const totalDeal = state.orders.filter(function (o) { return o.status !== 'Penawaran'; }).reduce(function (s, o) { return s + (Number(o.hargaJual) || 0); }, 0);
+      const uangMasuk = state.kasProjects.reduce(function (s, p) {
+        return s + (Array.isArray(p.incomes) ? p.incomes.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0) : 0);
+      }, 0);
+      const estUntung = state.orders.filter(function (o) { return o.status !== 'Penawaran'; }).reduce(function (s, o) { return s + ((Number(o.hargaJual) || 0) - (Number(o.modal) || 0)); }, 0);
+
+      document.getElementById('rekapTotalPenawaran').textContent = totalPenawaran;
+      document.getElementById('rekapTotalDeal').textContent = fmtRp(totalDeal);
+      document.getElementById('rekapUangMasuk').textContent = fmtRp(uangMasuk);
+      document.getElementById('rekapUntung').textContent = fmtRp(estUntung);
+    }
+
+    function printRekapSummary() {
+      document.getElementById('printModalTitle').textContent = 'Rekap Pesanan & Keuangan';
+      document.getElementById('printModalWACopyBtn').classList.add('hidden');
+      document.getElementById('printArea').innerHTML =
+        '<div class="space-y-4">' +
+          '<h2 class="text-xl font-extrabold border-b-2 border-amber-700 pb-2">Rekap Usaha — ' + escHtml(state.settings.name) + '</h2>' +
+          '<table class="w-full text-xs text-left border border-slate-200">' +
+            '<thead class="bg-slate-100"><tr><th class="p-2">No</th><th class="p-2">Pelanggan</th><th class="p-2">Pekerjaan</th><th class="p-2">Status</th><th class="p-2 text-right">Harga</th></tr></thead>' +
+            '<tbody>' + state.orders.map(function (o) {
+              return '<tr class="border-t border-slate-200"><td class="p-2">' + escHtml(o.noPenawaran) + '</td><td class="p-2">' + escHtml(o.custName) + '</td><td class="p-2">' + escHtml(o.jobName) + '</td><td class="p-2">' + escHtml(o.status) + '</td><td class="p-2 text-right font-bold">' + fmtRp(o.hargaJual) + '</td></tr>';
+            }).join('') + '</tbody>' +
+          '</table>' +
+        '</div>';
+      openModal('printModal');
+    }
+
+    function exportCSV() {
+      const headers = ['No Penawaran', 'Tanggal', 'Pelanggan', 'Pekerjaan', 'Ukuran', 'Status', 'Modal', 'Harga Jual'];
+      const rows = state.orders.map(function (o) {
+        return [o.noPenawaran, o.date, o.custName, o.jobName, o.sizeText, o.status, o.modal, o.hargaJual].map(function (v) {
+          return '"' + String(v || '').replace(/"/g, '""') + '"';
+        }).join(',');
+      });
+      const blob = new Blob([[headers.join(',')].concat(rows).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rekap-pesanan-najron.csv';
+      a.click();
+      showToast('CSV berhasil diekspor');
+    }
+
+    // ===================== TAB 5: TEKS WA =====================
+    function renderWATemplates() {
+      const cont = document.getElementById('waTemplatesGrid');
+      if (!cont) return;
+      cont.innerHTML = WA_TEMPLATES.map(function (t, i) {
+        const txt = t.text.replace(/\{\{BIZ\}\}/g, state.settings.name);
+        return '<div class="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-sm flex flex-col justify-between gap-3">' +
+          '<div><h3 class="text-sm font-extrabold text-slate-900 mb-1">' + escHtml(t.title) + '</h3><p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">' + escHtml(txt) + '</p></div>' +
+          '<button type="button" onclick="copyWATemplate(' + i + ')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Salin Teks WA</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function copyWATemplate(idx) {
+      const t = WA_TEMPLATES[idx];
+      if (!t) return;
+      copyTextFallback(t.text.replace(/\{\{BIZ\}\}/g, state.settings.name), 'Template "' + t.title + '" disalin!');
+    }
+
+    // ===================== TAB 6: KAS PROJECT =====================
+    function saveNewProject() {
+      const name = document.getElementById('newProjectName').value.trim();
+      const hargaDeal = Number(document.getElementById('newProjectDeal').value) || 0;
+      const dpAwal = Number(document.getElementById('newProjectDP').value) || 0;
+      if (!name) return showToast('Nama project wajib diisi');
+      const incomes = dpAwal > 0 ? [{ id: 'IN-' + Date.now(), label: 'DP (Uang Muka)', date: new Date().toISOString().slice(0, 10), amount: dpAwal }] : [];
+      state.kasProjects.unshift({ id: 'PRJ-' + Date.now(), name: name, hargaDeal: hargaDeal, topicId: '', incomes: incomes, expenses: [], notas: [], progress: [] });
+      saveData();
+      document.getElementById('newProjectName').value = '';
+      document.getElementById('newProjectDeal').value = '';
+      document.getElementById('newProjectDP').value = '';
+      toggleEl('addProjectForm');
+      renderKasProjects();
+      showToast('Project ditambahkan');
+    }
+
+    function openKasDetail(id) { state.selectedKasId = id; renderKasProjects(); }
+    function backToKasList() { state.selectedKasId = null; renderKasProjects(); }
+
+    function deleteKasProject(id) {
+      state.kasProjects = state.kasProjects.filter(function (x) { return x.id !== id; });
+      if (state.selectedKasId === id) state.selectedKasId = null;
+      saveData();
+      renderKasProjects();
+      showToast('Project dihapus');
+    }
+
+    function updateKasDeal(id, val) {
+      const p = state.kasProjects.find(function (x) { return x.id === id; });
+      if (!p) return;
+      p.hargaDeal = Number(val) || 0;
+      saveData();
+      renderKasProjects();
+      showToast('Harga deal diperbarui');
+    }
+
+    function updateKasTopicId(id, val) {
+      const p = state.kasProjects.find(function (x) { return x.id === id; });
+      if (!p) return;
+      p.topicId = String(val || '').trim();
+      saveData();
+      showToast(p.topicId ? 'Topic ID diset ke ' + p.topicId : 'Topic ID dikosongkan');
+    }
+
+    function addKasIncome(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      const label = document.getElementById('kasInLabel').value.trim() || 'Uang Masuk';
+      const date = document.getElementById('kasInDate').value || new Date().toISOString().slice(0, 10);
+      const amount = Number(document.getElementById('kasInAmount').value) || 0;
+      if (amount <= 0) return showToast('Nominal harus lebih dari 0');
+      p.incomes.push({ id: 'IN-' + Date.now(), label: label, date: date, amount: amount });
+      saveData();
+      renderKasProjects();
+      showToast('Uang masuk ditambahkan');
+    }
+
+    function deleteKasIncome(pid, iid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      p.incomes = p.incomes.filter(function (x) { return x.id !== iid; });
+      saveData();
+      renderKasProjects();
+      showToast('Uang masuk dihapus');
+    }
+
+    function addKasExpense(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      const label = document.getElementById('kasOutLabel').value.trim() || 'Pengeluaran';
+      const date = document.getElementById('kasOutDate').value || new Date().toISOString().slice(0, 10);
+      const amount = Number(document.getElementById('kasOutAmount').value) || 0;
+      if (amount <= 0) return showToast('Nominal harus lebih dari 0');
+      p.expenses.push({ id: 'OUT-' + Date.now(), label: label, date: date, amount: amount });
+      saveData();
+      renderKasProjects();
+      showToast('Pengeluaran ditambahkan');
+    }
+
+    function deleteKasExpense(pid, oid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      p.expenses = p.expenses.filter(function (x) { return x.id !== oid; });
+      saveData();
+      renderKasProjects();
+      showToast('Pengeluaran dihapus');
+    }
+
+    function deleteKasNotaLog(pid, nid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p || !Array.isArray(p.notas)) return;
+      p.notas = p.notas.filter(function (x) { return x.id !== nid; });
+      saveData();
+      renderKasProjects();
+      showToast('Log arsip nota dihapus');
+    }
+
+    function deleteKasProgressLog(pid, gid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p || !Array.isArray(p.progress)) return;
+      p.progress = p.progress.filter(function (x) { return x.id !== gid; });
+      saveData();
+      renderKasProjects();
+      showToast('Log foto progres dihapus');
+    }
+
+    function exportKasRekapPDF(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      ensureProjectArrays(p);
+      const totalIn = p.incomes.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const totalOut = p.expenses.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const sisaKas = totalIn - totalOut;
+      const sisaTagihan = Math.max(0, p.hargaDeal - totalIn);
+      const profit = p.hargaDeal - totalOut;
+      const marginPct = p.hargaDeal > 0 ? ((profit / p.hargaDeal) * 100).toFixed(1) : '0.0';
+      const printDate = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      lastKasRekapWAText = [
+        '*REKAPAN KAS PROJECT - ' + state.settings.name + '*',
+        'Project: *' + p.name + '*',
+        'Tanggal: ' + printDate,
+        '',
+        '• Harga Deal: *' + fmtRp(p.hargaDeal) + '*',
+        '• Total Pengeluaran: *' + fmtRp(totalOut) + '*',
+        '• Margin / Profit: *' + marginPct + '%*',
+        '• Sisa Uang (Profit): *' + fmtRp(profit) + '*',
+        '• Uang Masuk (DP/Termin): ' + fmtRp(totalIn),
+        '• Sisa Tagihan Pelanggan: ' + fmtRp(sisaTagihan),
+        '• Sisa Kas Saat Ini: ' + fmtRp(sisaKas)
+      ].join('\n');
+
+      document.getElementById('printModalTitle').textContent = 'Rekapan Kas Project (PDF)';
+      document.getElementById('printModalWACopyBtn').classList.remove('hidden');
+
+      document.getElementById('printArea').innerHTML =
+        '<div class="space-y-4">' +
+          '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b-2 border-amber-700 pb-3">' +
+            '<div><h2 class="text-xl font-extrabold text-slate-900">' + escHtml(state.settings.name) + '</h2><p class="text-xs text-slate-500">' + escHtml(state.settings.address) + ' • ' + escHtml(state.settings.phone) + '</p></div>' +
+            '<div class="sm:text-right"><p class="text-xs font-extrabold text-amber-800 uppercase">Rekapan Kas Project</p><p class="text-sm font-bold text-slate-900">' + escHtml(p.name) + '</p><p class="text-[11px] text-slate-500">' + printDate + '</p></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">' +
+            '<div class="bg-stone-50 rounded-xl p-2.5 border border-stone-200"><span class="text-slate-500 block">Harga Deal</span><b class="text-sm">' + fmtRp(p.hargaDeal) + '</b></div>' +
+            '<div class="bg-rose-50 rounded-xl p-2.5 border border-rose-200"><span class="text-rose-700 block">Pengeluaran</span><b class="text-sm text-rose-700">' + fmtRp(totalOut) + '</b></div>' +
+            '<div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200"><span class="text-amber-800 block">Margin (%)</span><b class="text-sm text-amber-900">' + marginPct + '%</b></div>' +
+            '<div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200"><span class="text-emerald-700 block">Estimasi Margin</span><b class="text-sm text-emerald-800">' + fmtRp(profit) + '</b></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-2 text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-200">' +
+            '<div><span class="text-slate-500 block">Uang Masuk</span><b class="text-emerald-700">' + fmtRp(totalIn) + '</b></div>' +
+            '<div><span class="text-slate-500 block">Sisa Tagihan</span><b>' + fmtRp(sisaTagihan) + '</b></div>' +
+            '<div><span class="text-slate-500 block">Kas Saat Ini</span><b class="text-amber-900">' + fmtRp(sisaKas) + '</b></div>' +
+          '</div>' +
+        '</div>';
+      openModal('printModal');
+    }
+
+    function copyKasRekapWA() {
+      if (!lastKasRekapWAText) return;
+      copyTextFallback(lastKasRekapWAText, 'Ringkasan WA disalin!');
+    }
+
+    function renderKasProjects() {
+      const cont = document.getElementById('kasProjectsContainer');
+      if (!cont) return;
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!state.selectedKasId) {
+        if (!state.kasProjects.length) {
+          cont.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Belum ada project.</div>';
+          return;
+        }
+        cont.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + state.kasProjects.map(function (p) {
+          ensureProjectArrays(p);
+          const totalIn = p.incomes.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+          const totalOut = p.expenses.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+          const kas = totalIn - totalOut;
+          return '<div class="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-sm flex flex-col justify-between gap-4">' +
+            '<div class="space-y-3">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div><h3 class="text-base font-extrabold text-slate-900">' + escHtml(p.name) + '</h3>' +
+                '<p class="text-[11px] text-slate-500 mt-0.5">Nota: ' + p.notas.length + ' • Progres: ' + p.progress.length + '</p></div>' +
+                '<button type="button" onclick="deleteKasProject(\'' + p.id + '\')" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1.5">✕</button>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2.5 text-xs">' +
+                '<div class="bg-stone-50 rounded-xl p-2.5 border border-stone-200"><span class="text-slate-500 block">Harga Deal</span><b class="text-sm text-slate-900">' + fmtRp(p.hargaDeal) + '</b></div>' +
+                '<div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200"><span class="text-emerald-700 block">DP / Masuk</span><b class="text-sm text-emerald-800">' + fmtRp(totalIn) + '</b></div>' +
+                '<div class="bg-rose-50 rounded-xl p-2.5 border border-rose-200"><span class="text-rose-700 block">Pengeluaran</span><b class="text-sm text-rose-700">' + fmtRp(totalOut) + '</b></div>' +
+                '<div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200"><span class="text-amber-800 block">Kas Saat Ini</span><b class="text-sm text-amber-900">' + fmtRp(kas) + '</b></div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" onclick="openKasDetail(\'' + p.id + '\')" class="w-full py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold shadow-sm transition">Cek Detail</button>' +
+          '</div>';
+        }).join('') + '</div>';
+        return;
+      }
+
+      const p = state.kasProjects.find(function (x) { return x.id === state.selectedKasId; });
+      if (!p) { state.selectedKasId = null; renderKasProjects(); return; }
+      ensureProjectArrays(p);
+      const totalIn = p.incomes.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const totalOut = p.expenses.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const kas = totalIn - totalOut;
+      const sisaTagihan = Math.max(0, p.hargaDeal - totalIn);
+      const estMargin = p.hargaDeal - totalOut;
+      const projTag = getProjectHashtag(p.name);
+
+      cont.innerHTML =
+        '<div class="space-y-4">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<button type="button" onclick="backToKasList()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-200 text-slate-700 text-xs sm:text-sm font-bold shadow-sm">← Kembali ke Daftar Project</button>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<button type="button" id="btnSendKasFinance" onclick="sendKasFinanceToTelegram(\'' + p.id + '\')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm">Kirim Rekap Keuangan ke Telegram</button>' +
+              '<button type="button" onclick="exportKasRekapPDF(\'' + p.id + '\')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm">Export Rekapan PDF</button>' +
+            '</div>' +
+          '</div>' +
+
+          // 1. DATA KEUANGAN PROJECT
+          '<div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">' +
+            '<div class="bg-gradient-to-r from-slate-900 to-amber-950 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div>' +
+                '<p class="text-[11px] font-semibold uppercase text-amber-300">1. Data Keuangan Project</p>' +
+                '<h3 class="text-lg font-extrabold">' + escHtml(p.name) + '</h3>' +
+                '<p class="text-[11px] text-amber-200/90 mt-0.5 font-semibold">Hashtag: ' + escHtml(projTag) + ' #DataKeuangan</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                '<div class="bg-white/10 rounded-xl px-3 py-2 border border-white/15"><label class="block text-[10px] text-amber-200 uppercase">Harga Deal (Rp)</label><input type="number" min="0" step="50000" value="' + p.hargaDeal + '" onchange="updateKasDeal(\'' + p.id + '\', this.value)" class="bg-transparent text-white font-extrabold text-sm outline-none w-32" /></div>' +
+                '<div class="bg-white/10 rounded-xl px-3 py-2 border border-white/15"><label class="block text-[10px] text-sky-200 uppercase">Topic ID (Opsional)</label><input type="text" value="' + escHtml(p.topicId || '') + '" placeholder="Misal: 12" onchange="updateKasTopicId(\'' + p.id + '\', this.value)" class="bg-transparent text-white font-bold text-sm outline-none w-24 placeholder:text-white/40" /></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="p-4 bg-amber-50/40 border-b border-amber-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">' +
+              '<div class="bg-white rounded-xl p-2.5 border border-slate-200"><span class="text-slate-500 block">Harga Deal</span><b class="text-sm">' + fmtRp(p.hargaDeal) + '</b></div>' +
+              '<div class="bg-white rounded-xl p-2.5 border border-emerald-200"><span class="text-slate-500 block">Total Uang Masuk</span><b class="text-sm text-emerald-700">' + fmtRp(totalIn) + '</b></div>' +
+              '<div class="bg-white rounded-xl p-2.5 border border-rose-200"><span class="text-slate-500 block">Total Pengeluaran</span><b class="text-sm text-rose-600">' + fmtRp(totalOut) + '</b></div>' +
+              '<div class="bg-amber-50 rounded-xl p-2.5 border border-amber-300"><span class="text-slate-600 block">Kas Saat Ini</span><b class="text-sm text-amber-900">' + fmtRp(kas) + '</b></div>' +
+              '<div class="bg-white rounded-xl p-2.5 border border-slate-200"><span class="text-slate-500 block">Sisa Tagihan</span><b class="text-sm">' + fmtRp(sisaTagihan) + '</b></div>' +
+              '<div class="bg-white rounded-xl p-2.5 border border-slate-200"><span class="text-slate-500 block">Estimasi Margin</span><b class="text-sm text-emerald-800">' + fmtRp(estMargin) + '</b></div>' +
+            '</div>' +
+
+            '<div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-5">' +
+              '<div class="space-y-3">' +
+                '<div class="flex items-center justify-between"><h4 class="text-sm font-extrabold text-emerald-800">Uang Masuk</h4><button type="button" onclick="toggleEl(\'formKasIn\')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">+ Tambah Uang Masuk</button></div>' +
+                '<div id="formKasIn" class="hidden bg-emerald-50 rounded-xl p-3 border border-emerald-200 space-y-2">' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input id="kasInLabel" type="text" placeholder="Keterangan (Termin 1)" class="sm:col-span-2 rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs outline-none" /><input id="kasInDate" type="date" value="' + today + '" class="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs outline-none" /></div>' +
+                  '<div class="flex gap-2"><input id="kasInAmount" type="number" min="0" placeholder="Nominal (Rp)" class="flex-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none" /><button type="button" onclick="addKasIncome(\'' + p.id + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Simpan</button></div>' +
+                '</div>' +
+                '<div class="divide-y divide-slate-100 border border-slate-100 rounded-xl">' +
+                  (p.incomes.length ? p.incomes.map(function (x) {
+                    return '<div class="flex justify-between items-center p-2.5 text-xs"><div><b>' + escHtml(x.label) + '</b><p class="text-[10px] text-slate-400">' + escHtml(x.date) + '</p></div><div class="flex items-center gap-2"><b class="text-emerald-700">' + fmtRp(x.amount) + '</b><button type="button" onclick="deleteKasIncome(\'' + p.id + '\',\'' + x.id + '\')" class="text-rose-500 font-bold">✕</button></div></div>';
+                  }).join('') : '<p class="p-3 text-center text-xs text-slate-400">Belum ada uang masuk.</p>') +
+                '</div>' +
+              '</div>' +
+              '<div class="space-y-3">' +
+                '<div class="flex items-center justify-between"><h4 class="text-sm font-extrabold text-rose-700">Uang Keluar</h4><button type="button" onclick="toggleEl(\'formKasOut\')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">+ Tambah Pengeluaran</button></div>' +
+                '<div id="formKasOut" class="hidden bg-rose-50 rounded-xl p-3 border border-rose-200 space-y-2">' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input id="kasOutLabel" type="text" placeholder="Keterangan (Belanja C)" class="sm:col-span-2 rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-xs outline-none" /><input id="kasOutDate" type="date" value="' + today + '" class="rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-xs outline-none" /></div>' +
+                  '<div class="flex gap-2"><input id="kasOutAmount" type="number" min="0" placeholder="Nominal (Rp)" class="flex-1 rounded-lg border border-rose-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none" /><button type="button" onclick="addKasExpense(\'' + p.id + '\')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Simpan</button></div>' +
+                '</div>' +
+                '<div class="divide-y divide-slate-100 border border-slate-100 rounded-xl">' +
+                  (p.expenses.length ? p.expenses.map(function (x) {
+                    return '<div class="flex justify-between items-center p-2.5 text-xs"><div><b>' + escHtml(x.label) + '</b><p class="text-[10px] text-slate-400">' + escHtml(x.date) + '</p></div><div class="flex items-center gap-2"><b class="text-rose-600">' + fmtRp(x.amount) + '</b><button type="button" onclick="deleteKasExpense(\'' + p.id + '\',\'' + x.id + '\')" class="text-rose-500 font-bold">✕</button></div></div>';
+                  }).join('') : '<p class="p-3 text-center text-xs text-slate-400">Belum ada pengeluaran.</p>') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // 2. ARSIP FOTO NOTA (INDIGO)
+          '<div class="bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">' +
+            '<div class="p-4 sm:p-5 bg-indigo-50/70 border-b border-indigo-100 space-y-3">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div><h4 class="text-sm font-extrabold text-indigo-900">2. Arsip Foto Nota</h4><p class="text-[11px] text-indigo-700/80 mt-0.5">Terkirim ke Telegram dengan label [NOTA] &amp; hashtag <b>' + escHtml(projTag) + ' #Nota</b></p></div>' +
+                '<span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded-full">v1.6.2</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+                '<input id="kasNotaPhotoInput" type="file" accept="image/*" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-800" />' +
+                '<input id="kasNotaNoteInput" type="text" placeholder="Keterangan nota (misal: Belanja Multiplek)" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs outline-none focus:border-indigo-500" />' +
+                '<input id="kasNotaAmountInput" type="number" min="0" placeholder="Nominal (opsional, Rp)" class="w-full rounded-xl border border-indigo-300 bg-white px-3 py-2 text-xs font-bold outline-none focus:border-indigo-500" />' +
+              '</div>' +
+              '<div class="flex justify-end"><button type="button" id="btnSendKasNota" onclick="sendKasNotaToTelegram(\'' + p.id + '\')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Kirim Nota ke Telegram</button></div>' +
+            '</div>' +
+            '<div class="p-4 space-y-2">' +
+              '<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Riwayat Arsip Nota (' + p.notas.length + ')</p>' +
+              '<div class="divide-y divide-slate-100 border border-slate-100 rounded-xl">' +
+                (p.notas.length ? p.notas.map(function (n) {
+                  return '<div class="flex justify-between items-center p-2.5 text-xs gap-2"><div class="min-w-0"><b class="text-slate-800 block truncate">' + escHtml(n.note) + '</b><p class="text-[10px] text-slate-400">' + escHtml(n.date) + (n.sentToTg ? ' • Terkirim ke Telegram' : '') + '</p></div><div class="flex items-center gap-2 shrink-0">' + (n.amount ? '<b class="text-indigo-700">' + fmtRp(n.amount) + '</b>' : '') + '<button type="button" onclick="deleteKasNotaLog(\'' + p.id + '\',\'' + n.id + '\')" class="text-rose-500 font-bold px-1">✕</button></div></div>';
+                }).join('') : '<p class="p-3 text-center text-xs text-slate-400">Belum ada arsip foto nota.</p>') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // 3. FOTO PEKERJAAN / PROGRES (EMERALD)
+          '<div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">' +
+            '<div class="p-4 sm:p-5 bg-emerald-50/70 border-b border-emerald-100 space-y-3">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div><h4 class="text-sm font-extrabold text-emerald-900">3. Foto Pekerjaan (Progres)</h4><p class="text-[11px] text-emerald-700/80 mt-0.5">Terkirim ke Telegram dengan label [PROGRES] &amp; hashtag <b>' + escHtml(projTag) + ' #Progres</b></p></div>' +
+                '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">v1.6.2</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                '<input id="kasProgPhotoInput" type="file" accept="image/*" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800" />' +
+                '<input id="kasProgNoteInput" type="text" placeholder="Keterangan progres (misal: Pemasangan kabinet atas)" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs outline-none focus:border-emerald-500" />' +
+              '</div>' +
+              '<div class="flex justify-end"><button type="button" id="btnSendKasProg" onclick="sendKasProgressToTelegram(\'' + p.id + '\')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Kirim Progres ke Telegram</button></div>' +
+            '</div>' +
+            '<div class="p-4 space-y-2">' +
+              '<p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Riwayat Foto Progres (' + p.progress.length + ')</p>' +
+              '<div class="divide-y divide-slate-100 border border-slate-100 rounded-xl">' +
+                (p.progress.length ? p.progress.map(function (g) {
+                  return '<div class="flex justify-between items-center p-2.5 text-xs gap-2"><div class="min-w-0"><b class="text-slate-800 block truncate">' + escHtml(g.note) + '</b><p class="text-[10px] text-slate-400">' + escHtml(g.date) + (g.sentToTg ? ' • Terkirim ke Telegram' : '') + '</p></div><button type="button" onclick="deleteKasProgressLog(\'' + p.id + '\',\'' + g.id + '\')" class="text-rose-500 font-bold px-1 shrink-0">✕</button></div>';
+                }).join('') : '<p class="p-3 text-center text-xs text-slate-400">Belum ada arsip foto progres.</p>') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ===================== PENGATURAN & TELEGRAM =====================
+    function openSettings() {
+      document.getElementById('setBizName').value = state.settings.name || '';
+      document.getElementById('setBizPhone').value = state.settings.phone || '';
+      document.getElementById('setBizAddress').value = state.settings.address || '';
+      document.getElementById('setTgToken').value = state.settings.tgToken || '';
+      document.getElementById('setTgChatId').value = state.settings.tgChatId || '-1006014838792';
+      document.getElementById('tgStatusBox').classList.add('hidden');
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      state.settings.name = document.getElementById('setBizName').value.trim() || DEFAULT_SETTINGS.name;
+      state.settings.phone = document.getElementById('setBizPhone').value.trim();
+      state.settings.address = document.getElementById('setBizAddress').value.trim();
+      state.settings.tgToken = document.getElementById('setTgToken').value.trim();
+      state.settings.tgChatId = document.getElementById('setTgChatId').value.trim() || '-1006014838792';
+      document.getElementById('headerBizName').textContent = state.settings.name;
+      saveData();
+      closeModal('settingsModal');
+      showToast('Pengaturan disimpan');
+    }
+
+    function toggleTgTokenVisibility() {
+      const inp = document.getElementById('setTgToken');
+      const btn = document.getElementById('btnToggleTgToken');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Tutup';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    }
+
+    function showTgStatus(msg, isOk) {
+      const box = document.getElementById('tgStatusBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = 'text-[11px] font-semibold rounded-xl px-3 py-2 border ' + (isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+      box.classList.remove('hidden');
+    }
+
+    function getTgConfig() {
+      const modal = document.getElementById('settingsModal');
+      const modalOpen = modal && !modal.classList.contains('hidden');
+      const tokInp = document.getElementById('setTgToken');
+      const chatInp = document.getElementById('setTgChatId');
+      const token = (modalOpen && tokInp ? tokInp.value.trim() : '') || (state.settings.tgToken || '').trim();
+      const chatId = (modalOpen && chatInp ? chatInp.value.trim() : '') || (state.settings.tgChatId || '-1006014838792').trim();
+      return { token: token, chatId: chatId };
+    }
+
+    async function testTelegramConnection() {
+      const cfg = getTgConfig();
+      if (!cfg.token) return showTgStatus('Masukkan Bot Token terlebih dahulu.', false);
+      if (!cfg.chatId) return showTgStatus('Masukkan Chat ID channel terlebih dahulu.', false);
+      const btn = document.getElementById('btnTgTest');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Menguji...';
+      try {
+        const text = 'Tes koneksi dari ' + state.settings.name + ' (v1.6.2) berhasil!\n' + new Date().toLocaleString('id-ID');
+        const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(cfg.token) + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: cfg.chatId, text: text })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.settings.tgToken = cfg.token;
+          state.settings.tgChatId = cfg.chatId;
+          saveData();
+          showTgStatus('Koneksi berhasil! Pesan tes sudah masuk ke channel Telegram.', true);
+          showToast('Tes koneksi berhasil!');
+        } else {
+          showTgStatus('Gagal: ' + (data.description || 'Periksa Bot Token & Chat ID'), false);
+        }
+      } catch (err) {
+        showTgStatus('Gagal terhubung ke Telegram. Periksa koneksi internet.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    function quickTelegramBackup() {
+      if (!state.settings.tgToken) {
+        openSettings();
+        showTgStatus('Isi Bot Token Telegram terlebih dahulu.', false);
+        showToast('Isi Bot Token di Pengaturan dulu!');
+        return;
+      }
+      sendBackupToTelegram();
+    }
+
+    async function sendBackupToTelegram() {
+      const cfg = getTgConfig();
+      if (!cfg.token || !cfg.chatId) {
+        openSettings();
+        showTgStatus('Bot Token dan Chat ID wajib diisi.', false);
+        return;
+      }
+      const btn = document.getElementById('btnTgBackup');
+      const oldText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+      showToast('Mengirim backup JSON ke Telegram...');
+      try {
+        const safeSettings = {
+          name: state.settings.name,
+          phone: state.settings.phone,
+          address: state.settings.address,
+          tgChatId: cfg.chatId
+        };
+        const payload = {
+          app: 'HPP dan Penawaran',
+          version: 'v1.6.2',
+          exportedAt: new Date().toISOString(),
+          settings: safeSettings,
+          materials: state.materials,
+          orders: state.orders,
+          kasProjects: state.kasProjects,
+          customPresets: state.customPresets
+        };
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const formData = new FormData();
+        formData.append('chat_id', cfg.chatId);
+        formData.append('document', blob, 'backup-hpp-penawaran-v1.6.2-' + dateStr + '.json');
+        formData.append('caption', 'Backup HPP & Penawaran (v1.6.2)\n' + state.settings.name + '\nBahan: ' + state.materials.length + ' | Pesanan: ' + state.orders.length + ' | Kas: ' + state.kasProjects.length + ' | Preset Kustom: ' + (state.customPresets ? state.customPresets.length : 0));
+        const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(cfg.token) + '/sendDocument', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.settings.tgToken = cfg.token;
+          state.settings.tgChatId = cfg.chatId;
+          saveData();
+          showTgStatus('Backup JSON berhasil dikirim ke channel Telegram!', true);
+          showToast('Backup JSON terkirim ke Telegram!');
+        } else {
+          showTgStatus('Gagal: ' + (data.description || 'Cek token & chat ID'), false);
+          showToast('Gagal kirim backup JSON');
+        }
+      } catch (err) {
+        showTgStatus('Gagal mengirim backup JSON ke Telegram.', false);
+        showToast('Gagal terhubung ke Telegram');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      }
+    }
+
+    async function sendKasFinanceToTelegram(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      ensureProjectArrays(p);
+      const token = (state.settings.tgToken || '').trim();
+      const chatId = (state.settings.tgChatId || '-1006014838792').trim();
+      if (!token) {
+        openSettings();
+        showTgStatus('Isi Bot Token terlebih dahulu untuk mengirim rekap keuangan.', false);
+        showToast('Isi Bot Token di Pengaturan dulu!');
+        return;
+      }
+      const btn = document.getElementById('btnSendKasFinance');
+      const oldText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+
+      const totalIn = p.incomes.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const totalOut = p.expenses.reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      const kas = totalIn - totalOut;
+      const sisaTagihan = Math.max(0, p.hargaDeal - totalIn);
+      const estMargin = p.hargaDeal - totalOut;
+      const projTag = getProjectHashtag(p.name);
+      const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      const text = [
+        '[DATA KEUANGAN] ' + p.name,
+        state.settings.name,
+        'Tanggal: ' + today,
+        '',
+        '• Harga Deal: ' + fmtRp(p.hargaDeal),
+        '• Total Uang Masuk: ' + fmtRp(totalIn),
+        '• Total Pengeluaran: ' + fmtRp(totalOut),
+        '• Kas Saat Ini: ' + fmtRp(kas),
+        '• Sisa Tagihan: ' + fmtRp(sisaTagihan),
+        '• Estimasi Margin: ' + fmtRp(estMargin),
+        '',
+        'Arsip Nota: ' + p.notas.length + ' | Foto Progres: ' + p.progress.length,
+        projTag + ' #DataKeuangan'
+      ].join('\n');
+
+      try {
+        const body = { chat_id: chatId, text: text };
+        if (p.topicId && String(p.topicId).trim() !== '') {
+          body.message_thread_id = Number(p.topicId);
+        }
+        const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('Rekap keuangan terkirim ke Telegram!');
+        } else {
+          showToast('Gagal: ' + (data.description || 'Cek token/Chat ID/Topic ID'));
+        }
+      } catch (err) {
+        showToast('Gagal mengirim rekap keuangan.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      }
+    }
+
+    async function sendKasNotaToTelegram(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      ensureProjectArrays(p);
+      const token = (state.settings.tgToken || '').trim();
+      const chatId = (state.settings.tgChatId || '-1006014838792').trim();
+      if (!token) {
+        openSettings();
+        showTgStatus('Isi Bot Token terlebih dahulu untuk mengirim foto nota.', false);
+        showToast('Isi Bot Token di Pengaturan dulu!');
+        return;
+      }
+      const fileInp = document.getElementById('kasNotaPhotoInput');
+      const noteInp = document.getElementById('kasNotaNoteInput');
+      const amtInp = document.getElementById('kasNotaAmountInput');
+      const file = fileInp && fileInp.files ? fileInp.files[0] : null;
+      if (!file) return showToast('Pilih foto nota terlebih dahulu!');
+
+      const btn = document.getElementById('btnSendKasNota');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah...';
+
+      const note = (noteInp ? noteInp.value.trim() : '') || 'Nota belanja';
+      const amount = amtInp ? (Number(amtInp.value) || 0) : 0;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const todayDisplay = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const projTag = getProjectHashtag(p.name);
+
+      const captionLines = ['[NOTA] ' + p.name, 'Tanggal: ' + todayDisplay, 'Keterangan: ' + note];
+      if (amount > 0) captionLines.push('Nominal: ' + fmtRp(amount));
+      captionLines.push(projTag + ' #Nota');
+
+      try {
+        const formData = new FormData();
+        formData.append('chat_id', chatId);
+        if (p.topicId && String(p.topicId).trim() !== '') {
+          formData.append('message_thread_id', String(Number(p.topicId)));
+        }
+        formData.append('photo', file);
+        formData.append('caption', captionLines.join('\n'));
+
+        const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendPhoto', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.ok) {
+          p.notas.unshift({ id: 'NT-' + Date.now(), date: todayISO, note: note, amount: amount, sentToTg: true });
+          saveData();
+          renderKasProjects();
+          showToast('Foto nota berhasil dikirim & dicatat!');
+        } else {
+          showToast('Gagal: ' + (data.description || 'Cek token/Chat ID/Topic ID'));
+        }
+      } catch (err) {
+        showToast('Gagal mengunggah foto nota.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    async function sendKasProgressToTelegram(pid) {
+      const p = state.kasProjects.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      ensureProjectArrays(p);
+      const token = (state.settings.tgToken || '').trim();
+      const chatId = (state.settings.tgChatId || '-1006014838792').trim();
+      if (!token) {
+        openSettings();
+        showTgStatus('Isi Bot Token terlebih dahulu untuk mengirim foto progres.', false);
+        showToast('Isi Bot Token di Pengaturan dulu!');
+        return;
+      }
+      const fileInp = document.getElementById('kasProgPhotoInput');
+      const noteInp = document.getElementById('kasProgNoteInput');
+      const file = fileInp && fileInp.files ? fileInp.files[0] : null;
+      if (!file) return showToast('Pilih foto progres terlebih dahulu!');
+
+      const btn = document.getElementById('btnSendKasProg');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah...';
+
+      const note = (noteInp ? noteInp.value.trim() : '') || 'Update progres pekerjaan';
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const todayDisplay = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const projTag = getProjectHashtag(p.name);
+
+      const caption = ['[PROGRES] ' + p.name, 'Tanggal: ' + todayDisplay, 'Keterangan: ' + note, projTag + ' #Progres'].join('\n');
+
+      try {
+        const formData = new FormData();
+        formData.append('chat_id', chatId);
+        if (p.topicId && String(p.topicId).trim() !== '') {
+          formData.append('message_thread_id', String(Number(p.topicId)));
+        }
+        formData.append('photo', file);
+        formData.append('caption', caption);
+
+        const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendPhoto', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.ok) {
+          p.progress.unshift({ id: 'PG-' + Date.now(), date: todayISO, note: note, sentToTg: true });
+          saveData();
+          renderKasProjects();
+          showToast('Foto progres berhasil dikirim & dicatat!');
+        } else {
+          showToast('Gagal: ' + (data.description || 'Cek token/Chat ID/Topic ID'));
+        }
+      } catch (err) {
+        showToast('Gagal mengunggah foto progres.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    function downloadBackupJSON() {
+      const safeSettings = {
+        name: state.settings.name,
+        phone: state.settings.phone,
+        address: state.settings.address,
+        tgChatId: state.settings.tgChatId || '-1006014838792'
+      };
+      const blob = new Blob([JSON.stringify({
+        app: 'HPP dan Penawaran',
+        version: 'v1.6.2',
+        settings: safeSettings,
+        materials: state.materials,
+        orders: state.orders,
+        kasProjects: state.kasProjects,
+        customPresets: state.customPresets
+      }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup-hpp-penawaran-v1.6.2.json';
+      a.click();
+      showToast('Backup JSON diunduh');
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings);
+          if (Array.isArray(d.materials)) state.materials = d.materials;
+          if (Array.isArray(d.orders)) state.orders = d.orders;
+          if (Array.isArray(d.kasProjects)) state.kasProjects = d.kasProjects.map(ensureProjectArrays);
+          if (Array.isArray(d.customPresets)) state.customPresets = d.customPresets;
+          saveData();
+          document.getElementById('headerBizName').textContent = state.settings.name;
+          initCalcPresets();
+          populateAddCalcBahanSelect();
+          renderMaterialsTable();
+          renderOrders();
+          renderRekap();
+          renderKasProjects();
+          closeModal('settingsModal');
+          showToast('Data berhasil dipulihkan');
+        } catch (e) {
+          showToast('File JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ===================== INIT =====================
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        loadData();
+        const bizEl = document.getElementById('headerBizName');
+        if (bizEl) bizEl.textContent = state.settings.name;
+        initCalcPresets();
+        populateAddCalcBahanSelect();
+        switchTab('kalkulator');
+      } catch (e) {
+        console.error('Kesalahan inisialisasi:', e);
+        showToast('Terjadi kesalahan saat memuat aplikasi.');
+      }
+    });
+  </script>
+</body>
+</html>
